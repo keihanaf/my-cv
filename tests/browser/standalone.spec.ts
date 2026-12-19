@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { cvDataEn } from "@/lib/infrastructure/data/cv-data-en";
+import { siteOrigin } from "@/lib/site";
 
 test.use({ javaScriptEnabled: false });
 
@@ -13,6 +14,11 @@ test("standalone CV preserves employment, education and public links without scr
   await page.goto("/cv/keihan-jafari-cv.html");
   await expect(page.locator("h1")).toHaveText(cvDataEn.profile.name);
   await expect(page.locator(".title")).toHaveText(cvDataEn.profile.title);
+  const onlineCV = page.getByRole("banner").getByRole("link", {
+    name: /Online CV/,
+  });
+  await expect(onlineCV).toBeVisible();
+  await expect(onlineCV).toHaveAttribute("href", siteOrigin + "/");
   const jobs = page.locator(".experience-item");
   await expect(jobs.locator(".experience-position")).toHaveText(
     cvDataEn.experiences.map((job) => job.position),
@@ -52,5 +58,7 @@ test("standalone CV preserves employment, education and public links without scr
   await expect(degrees.last()).toContainText("Computer Software Engineering");
   await expect(degrees.last()).toContainText("Graduated March 2026");
   await page.emulateMedia({ media: "print" });
+  await expect(onlineCV).toBeVisible();
+  await expect(onlineCV).toContainText(new URL(siteOrigin).hostname);
   await expect(degrees.last()).toBeVisible();
 });
