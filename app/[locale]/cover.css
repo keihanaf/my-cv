@@ -1,0 +1,257 @@
+/* One spread in print, a vertical lockup on phones. */
+.intro {
+  container-type: inline-size;
+  padding-block: clamp(2.4rem, 5.25vw, 5.6rem) clamp(2.8rem, 5.25vw, 5rem);
+}
+.intro:focus {
+  outline: none;
+}
+.cover {
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.cover h1,
+.portrait {
+  grid-area: 1/1;
+}
+.cover h1 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28% minmax(0, 1fr);
+  width: 100%;
+  margin: 0;
+  align-items: center;
+  font: 610 11.6cqw/1 var(--display-font);
+  letter-spacing: -0.04em;
+  font-variation-settings: "opsz" 60;
+  padding-block-start: 0.14em;
+}
+.cover h1 span:first-child {
+  justify-self: end;
+}
+.cover h1 span:last-child {
+  grid-column: 3;
+  justify-self: start;
+}
+[dir="rtl"] .cover h1 {
+  font: 400 14.3cqw/1.26 var(--display-font);
+  padding-block-start: 0;
+}
+.letter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.93fr) minmax(0, 0.72fr);
+  grid-template-areas: "role bio contact" "links bio contact" ". bio .";
+  gap: 0.55rem clamp(1.75rem, 4vw, 4.2rem);
+  margin-block-start: clamp(3rem, 5.1cqw, 5rem);
+  align-items: start;
+}
+.role {
+  grid-area: role;
+  font-size: clamp(1.25rem, 2cqw, 1.7rem);
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.036em;
+}
+[dir="rtl"] .role {
+  font-size: clamp(1.35rem, 2.4cqw, 2rem);
+  letter-spacing: 0;
+}
+.bio {
+  grid-area: bio;
+  max-width: 66ch;
+}
+.bio p {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.38cqw, 1.085rem);
+  line-height: 1.77;
+  text-wrap: pretty;
+}
+[dir="rtl"] .bio p {
+  font-size: clamp(1.05rem, 1.5cqw, 1.15rem);
+  line-height: 1.95;
+}
+.bio details p {
+  margin-block-start: 0.95rem;
+}
+.bio summary {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  width: fit-content;
+  list-style: none;
+  color: var(--accent);
+  gap: 0.25rem;
+  font-size: 0.94rem;
+  font-weight: 760;
+  margin-block-start: 0.25rem;
+}
+.bio summary::-webkit-details-marker {
+  display: none;
+}
+.bio summary svg {
+  font-size: 1.2rem;
+  transition: transform 0.28s ease-out;
+}
+.bio details[open] summary svg {
+  transform: rotate(180deg);
+}
+details:not([open]) .less,
+details[open] .more {
+  display: none;
+}
+.contact-button {
+  grid-area: contact;
+  justify-self: end;
+  align-self: start;
+  display: inline-flex;
+  gap: 0.65rem;
+  background: var(--press);
+  color: #fffef9;
+  border-radius: 999px;
+  min-height: 3.55rem;
+  padding-inline: 1.6rem 1.23rem;
+  font-size: 1rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.contact-button:hover,
+.contact-button:focus-visible {
+  background: var(--blue-deep);
+  color: #fff;
+}
+.contact-button svg {
+  transition: transform 0.24s ease;
+}
+.contact-button:hover svg {
+  transform: translateY(3px);
+}
+.contact-button .MuiButton-endIcon {
+  margin: 0;
+}
+.reach {
+  display: contents;
+}
+.actions {
+  grid-area: links;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.42rem;
+}
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.94rem;
+  font-weight: 670;
+}
+.social-link svg {
+  font-size: 1.35rem;
+}
+[dir="rtl"] :is(.social-link, .contact-button, .bio summary) {
+  font-size: 1.03rem;
+}
+@media (max-width: 1050px) {
+  .letter {
+    grid-template-columns: 1fr 1.6fr;
+    grid-template-areas: "role bio" "links bio" "contact bio" ". bio";
+    gap: 0.4rem 2rem;
+  }
+  .contact-button {
+    justify-self: start;
+    margin-block-start: 0.4rem;
+  }
+}
+@media (max-width: 720px) {
+  .intro {
+    padding-block: 2.5rem 2.45rem;
+  }
+  .cover {
+    gap: 2.6rem;
+  }
+  .cover h1,
+  [dir="rtl"] .cover h1 {
+    grid-area: 2/1;
+    display: block;
+    text-align: center;
+    padding: 0;
+    font-size: clamp(3rem, 15.8cqw, 5.5rem);
+  }
+  /* Anchor the two parts of the name while the Persian display face loads. */
+  [dir="rtl"] .cover h1 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.1em;
+    min-width: 0;
+    font-size: clamp(3.35rem, 18.75cqw, 6rem);
+    line-height: 1.13;
+  }
+  [dir="rtl"] .cover h1 span {
+    width: 100%;
+    text-align: end;
+  }
+  [dir="rtl"] .cover h1 span:last-child {
+    grid-column: 2;
+    text-align: start;
+  }
+  .letter {
+    margin-block-start: 0.4rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "role" "reach" "bio";
+    gap: 1.45rem 1.35rem;
+    align-items: center;
+  }
+  .role,
+  [dir="rtl"] .role {
+    text-align: center;
+    font-size: clamp(1.18rem, 5.3cqw, 1.52rem);
+  }
+  .reach {
+    grid-area: reach;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.35rem;
+  }
+  .contact-button {
+    margin: 0;
+    justify-self: end;
+    min-height: 3.18rem;
+    padding-inline: 1.3rem 1.15rem;
+  }
+  .actions {
+    gap: 0.6rem;
+    justify-self: start;
+  }
+  .social-link {
+    min-width: 44px;
+    justify-content: center;
+  }
+  .social-link svg {
+    font-size: 1.55rem;
+  }
+  .social-link span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .bio {
+    padding-block-start: 0.45rem;
+    justify-self: center;
+  }
+}
+@media (max-width: 365px) {
+  .reach {
+    column-gap: 0.6rem;
+  }
+  .contact-button {
+    padding-inline: 1rem;
+    gap: 0.45rem;
+  }
+  .actions {
+    gap: 0.1rem;
+  }
+}

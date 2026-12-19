@@ -1,0 +1,315 @@
+/* All perforations are relative to the width of the individual stamp. */
+.perforated {
+  --punch: 1.7cqw;
+  --cut: transparent var(--punch), #000 calc(var(--punch) + 0.35cqw);
+  mask:
+    radial-gradient(circle at top, var(--cut)) top / calc(100% / 16) 100%
+      repeat-x,
+    radial-gradient(circle at bottom, var(--cut)) bottom / calc(100% / 16) 100%
+      repeat-x,
+    radial-gradient(circle at left, var(--cut)) left / 100% calc(100% / 20)
+      repeat-y,
+    radial-gradient(circle at right, var(--cut)) right / 100% calc(100% / 20)
+      repeat-y;
+  mask-composite: intersect;
+}
+.portrait {
+  position: relative;
+  container-type: inline-size;
+  width: 22.5%;
+  aspect-ratio: 4/5;
+  perspective: 1100px;
+  transform: rotate(-8deg);
+  transition: transform 0.5s cubic-bezier(0.15, 0.83, 0.24, 1);
+}
+.stamp-paper {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 0.74, 0.15, 1);
+}
+.stamp-front,
+.stamp-back {
+  position: absolute;
+  inset: 0;
+  padding: 5.8%;
+  background: #fffefa;
+  backface-visibility: hidden;
+}
+.stamp-front {
+  transform: translateZ(0.2px);
+}
+.stamp-back {
+  transform: rotateY(180deg);
+}
+.stamp-back img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.print {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  height: 100%;
+  background: #2848dc;
+  color: #fffefa;
+}
+.engraving {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.64;
+}
+.print img {
+  position: absolute;
+  width: 354%;
+  height: auto;
+  max-width: none;
+  top: 12%;
+  left: -157%;
+  transform: translateY(-30.4%);
+  clip-path: url(#portrait-crop);
+  filter: grayscale(1) contrast(1.25) brightness(1.16);
+}
+.print::before,
+.print::after {
+  content: "";
+  position: absolute;
+  inset: 1.8%;
+  pointer-events: none;
+  z-index: 1;
+}
+.print::before {
+  background: radial-gradient(circle, #0e1469 24%, transparent 34%) 0 0/2.5px
+    2.5px;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+}
+.print::after {
+  border: 1px solid rgb(255 254 247/0.83);
+  outline: 1px solid rgb(255 254 247/0.6);
+  outline-offset: -3px;
+  background: #18248c;
+  mix-blend-mode: screen;
+  opacity: 0.58;
+}
+.stamp-signature {
+  position: absolute;
+  bottom: 4.5%;
+  right: 8%;
+  width: 45%;
+  transform: rotate(-7deg);
+  z-index: 2;
+}
+.stamp-signature svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.postmark {
+  pointer-events: none;
+  position: absolute;
+  width: 93%;
+  left: -40%;
+  bottom: -5.5%;
+  transform: rotate(17deg);
+  color: var(--cancellation);
+  font-family: var(--font-manrope), sans-serif;
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.52s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.turn-stamp {
+  display: grid;
+  place-items: start end;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  outline-offset: 8px;
+}
+.turn-stamp span {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  transform: translate(31%, -22%) rotate(8deg);
+  transition:
+    color 0.22s,
+    background-color 0.22s,
+    transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.turn-stamp svg {
+  font-size: 1.42rem;
+}
+.portrait[data-reversed="true"] {
+  transform: rotate(4deg);
+}
+[data-reversed="true"] .stamp-paper {
+  transform: rotateY(180deg);
+}
+[data-reversed="true"] .postmark {
+  opacity: 0;
+  transform: rotate(7deg) translateX(-8%);
+}
+[data-reversed="true"] .turn-stamp span {
+  transform: translate(31%, -22%) rotate(176deg);
+}
+.turn-stamp:is(:hover, :focus-visible) span {
+  background: var(--ink);
+  color: var(--paper);
+}
+/* Render the drop shadow around the perforated silhouette. */
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: 1% 1.2%;
+  box-shadow:
+    0 10px 24px rgb(65 45 16/0.19),
+    0 2px 6px rgb(47 39 26/0.15);
+  background: rgb(24 22 17/0.08);
+  transition: opacity 0.22s ease-out;
+}
+@media (max-width: 720px) {
+  .portrait {
+    width: clamp(9.4rem, 49cqw, 13rem);
+  }
+  .postmark {
+    left: -42%;
+    width: 100%;
+  }
+  .turn-stamp span {
+    width: 38px;
+    height: 38px;
+  }
+  .turn-stamp svg {
+    font-size: 1.25rem;
+  }
+}
+@media (scripting: none) {
+  .turn-stamp {
+    display: none;
+  }
+}
+@media print {
+  html,
+  body {
+    background: white;
+    color: black;
+  }
+  .cv {
+    width: 100%;
+    margin: 0;
+    --ink: black;
+    --paper: white;
+    --muted: #323232;
+    --accent: #19264a;
+  }
+  .masthead,
+  .actions,
+  .contact-button,
+  .back,
+  .bio summary,
+  .copy,
+  .feedback,
+  .turn-stamp,
+  .postmark,
+  .project-art,
+  .projects summary::after,
+  .stamp-back {
+    display: none;
+  }
+  .cv details::details-content {
+    content-visibility: visible;
+  }
+  .cv .block,
+  .cv .intro {
+    padding-block: 1.3rem;
+  }
+  .cv .block {
+    display: block;
+  }
+  .block h2 {
+    position: static;
+    margin-bottom: 1.25rem;
+  }
+  .cv .cover {
+    display: flex;
+    justify-content: space-between;
+  }
+  .cv .cover h1 {
+    display: block;
+    font-size: 3.25rem;
+    width: auto;
+  }
+  .cv .portrait {
+    width: 7.5rem;
+    transform: none;
+  }
+  .cv .stamp-paper {
+    transform: none;
+  }
+  .cv .stamp-front {
+    print-color-adjust: exact;
+  }
+  .cv .letter {
+    display: block;
+    margin-block-start: 0.6rem;
+  }
+  .cv .bio {
+    max-width: none;
+    margin-block-start: 0.6rem;
+  }
+  #projects li {
+    grid-template-columns: 1fr auto;
+  }
+  #projects details,
+  #projects .external {
+    grid-area: auto;
+    margin: 0;
+  }
+  .cv .projects summary {
+    min-height: 0;
+    margin: 0;
+  }
+  .cv .projects details p,
+  [dir="rtl"] .cv .projects .stack {
+    margin-inline: 0;
+  }
+  .cv .correspondence::before {
+    background: #888;
+    height: 1px;
+  }
+  .entries > *,
+  .skills > div,
+  .editor,
+  address {
+    break-inside: avoid;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  .editor {
+    background: white;
+    color: black;
+  }
+  .editor pre {
+    white-space: pre-wrap;
+    height: auto;
+    overflow-wrap: anywhere;
+  }
+  .editor * {
+    color: black;
+  }
+}

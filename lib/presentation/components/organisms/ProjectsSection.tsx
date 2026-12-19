@@ -1,133 +1,109 @@
-"use client";
+import NorthEastRounded from "@mui/icons-material/NorthEastRounded";
+import { getTranslations } from "next-intl/server";
+import type { Project } from "@/lib/domain/models/Profile";
+import { ProjectStamp } from "../atoms/ProjectStamp";
 
-import {
-  Box,
-  Container,
-  Typography,
-  Grid,
-  CardContent,
-  Button,
-  Chip,
-} from "@mui/material";
-import { motion } from "framer-motion";
-import { Project } from "@/lib/domain/models/Profile";
-import { AnimatedCard } from "../atoms/AnimatedCard";
-import { OpenInNew, GitHub } from "@mui/icons-material";
-import Link from "next/link";
-
-interface ProjectsSectionProps {
-  projects: Project[];
-  mainTitle: string;
-  miniTitle: string;
-  viewProjectLabel?: string;
+function ProjectNotes({ project }: { project: Project }) {
+  return (
+    <>
+      {project.description.split(/\n\s*\n/).map((paragraph, index) => (
+        <p
+          key={paragraph}
+          id={
+            project.type === "main"
+              ? "project-" + project.id + "-note-" + (index + 1)
+              : undefined
+          }
+        >
+          {paragraph}
+        </p>
+      ))}
+      {project.technologies?.length ? (
+        <p className="stack" dir="ltr" lang="en">
+          <bdi>{project.technologies.join(" / ")}</bdi>
+        </p>
+      ) : null}
+    </>
+  );
 }
 
-export function ProjectsSection({
-  projects,
-  mainTitle,
-  miniTitle,
-  viewProjectLabel = "View Project",
-}: ProjectsSectionProps) {
-  const mainProjects = projects.filter((p) => p.type === "main");
-  const miniProjects = projects.filter((p) => p.type === "mini");
-
-  const ProjectCard = ({ project, idx }: { project: Project; idx: number }) => (
-    <Grid
-      size={{ xs: 12, md: project.type === "main" ? 12 : 6 }}
-      key={project.id}
-    >
-      <AnimatedCard delay={idx * 0.1}>
-        <CardContent sx={{ p: 4 }}>
-          <Typography variant="h5" gutterBottom sx={{ fontWeight: 600 }}>
-            {project.title}
-          </Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-            {project.description}
-          </Typography>
-          {project.technologies && (
-            <Box
-              display="flex"
-              flexWrap="wrap"
-              gap={1}
-              mb={3}
-              dir="ltr"
-              sx={{ justifyContent: "flex-start" }}
-            >
-              {project.technologies.map((tech) => (
-                <Chip key={tech} label={tech} size="small" variant="outlined" />
-              ))}
-            </Box>
-          )}
-          {project.url && (
-            <Button
-              component={Link}
-              href={project.url}
-              target="_blank"
-              variant="contained"
-              endIcon={project.type === "main" ? <OpenInNew /> : <GitHub />}
-              sx={{ borderRadius: 2 }}
-            >
-              {viewProjectLabel}
-            </Button>
-          )}
-        </CardContent>
-      </AnimatedCard>
-    </Grid>
-  );
-
-  return (
-    <Box component="section" sx={{ py: 8, bgcolor: "background.paper" }}>
-      <Container maxWidth="lg">
-        {mainProjects.length > 0 && (
-          <>
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <Typography
-                variant="h2"
-                align="center"
-                gutterBottom
-                sx={{ mb: 6, fontWeight: 700 }}
+export async function ProjectsSection({ projects }: { projects: Project[] }) {
+  const t = await getTranslations("cv");
+  return (["main", "mini"] as const).map((type) => {
+    const group = projects.filter((project) => project.type === type);
+    if (!group.length) return null;
+    const main = type === "main";
+    const id = main ? "projects" : "mini-projects";
+    return (
+      <section
+        key={type}
+        id={id}
+        className="block"
+        aria-labelledby={id + "-title"}
+      >
+        <h2 id={id + "-title"}>
+          {main ? t("mainProjects") : t("miniProjects")}
+        </h2>
+        <ul className="entries projects">
+          {group.map((project, index) => {
+            const linkLabel = project.url?.startsWith("https://github.com/")
+              ? "GitHub"
+              : t("viewProject");
+            const context = (project.owner || !project.url) && (
+              <span className="project-context">
+                {project.owner && (
+                  <span className="project-owner" data-owner={project.owner}>
+                    {t(`owners.${project.owner}`)}
+                  </span>
+                )}
+                {!project.url && (
+                  <span className="project-access">{t("confidential")}</span>
+                )}
+              </span>
+            );
+            return (
+              <li
+                key={project.id}
+                id={"project-" + project.id}
+                data-project={project.id}
               >
-                {mainTitle}
-              </Typography>
-            </motion.div>
-            <Grid container spacing={4} sx={{ mb: 8 }}>
-              {mainProjects.map((project, idx) => (
-                <ProjectCard key={project.id} project={project} idx={idx} />
-              ))}
-            </Grid>
-          </>
-        )}
-
-        {miniProjects.length > 0 && (
-          <>
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <Typography
-                variant="h2"
-                align="center"
-                gutterBottom
-                sx={{ mb: 6, fontWeight: 700 }}
-              >
-                {miniTitle}
-              </Typography>
-            </motion.div>
-            <Grid container spacing={4}>
-              {miniProjects.map((project, idx) => (
-                <ProjectCard key={project.id} project={project} idx={idx} />
-              ))}
-            </Grid>
-          </>
-        )}
-      </Container>
-    </Box>
-  );
+                {main ? (
+                  <details open={index === 0}>
+                    <summary>
+                      <h3>
+                        <ProjectStamp id={project.id} />
+                        <span className="project-caption">
+                          {context}
+                          <bdi className="project-title">{project.title}</bdi>
+                        </span>
+                      </h3>
+                    </summary>
+                    <ProjectNotes project={project} />
+                  </details>
+                ) : (
+                  <div>
+                    {context}
+                    <h3 className="project-title">{project.title}</h3>
+                    <ProjectNotes project={project} />
+                  </div>
+                )}
+                {project.url && (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="external"
+                    aria-label={linkLabel + " — " + project.title}
+                  >
+                    <span>{linkLabel}</span>
+                    <NorthEastRounded />
+                  </a>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    );
+  });
 }

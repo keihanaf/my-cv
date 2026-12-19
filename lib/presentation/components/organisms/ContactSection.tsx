@@ -1,72 +1,53 @@
-"use client";
+import { Signature } from "../atoms/Signature";
+import { getTranslations } from "next-intl/server";
+import NorthEastRounded from "@mui/icons-material/NorthEastRounded";
+import ArrowUpwardRounded from "@mui/icons-material/ArrowUpwardRounded";
+import type { Contact, Social } from "@/lib/domain/models/Profile";
 
-import { Box, Container, Typography, Grid, CardContent } from "@mui/material";
-import { motion } from "framer-motion";
-import { Contact } from "@/lib/domain/models/Profile";
-import { AnimatedCard } from "../atoms/AnimatedCard";
-import { Telegram, Phone } from "@mui/icons-material";
-
-interface ContactSectionProps {
-  contact: Contact;
-  title: string;
-  telegramLabel: string;
-  phoneLabel: string;
-}
-
-export function ContactSection({
+export async function ContactSection({
   contact,
-  title,
-  telegramLabel,
-  phoneLabel,
-}: ContactSectionProps) {
+  socials,
+}: {
+  contact: Contact;
+  socials: Social[];
+}) {
+  const t = await getTranslations("cv");
   return (
-    <Box component="section" sx={{ py: 8, bgcolor: "background.paper" }}>
-      <Container maxWidth="md">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <Typography
-            variant="h2"
-            align="center"
-            gutterBottom
-            sx={{ mb: 6, fontWeight: 700 }}
-          >
-            {title}
-          </Typography>
-        </motion.div>
-
-        <Grid container spacing={4}>
-          <Grid size={{ xs: 12, md: 6 }}>
-            <AnimatedCard delay={0}>
-              <CardContent sx={{ p: 4, textAlign: "center" }}>
-                <Telegram color="primary" sx={{ fontSize: 48, mb: 2 }} />
-                <Typography variant="h6" gutterBottom sx={{ fontWeight: 600 }}>
-                  {telegramLabel}
-                </Typography>
-                <Typography variant="body1" color="text.secondary">
-                  @{contact.telegram}
-                </Typography>
-              </CardContent>
-            </AnimatedCard>
-          </Grid>
-          <Grid size={{ xs: 12, md: 6 }}>
-            <AnimatedCard delay={0.1}>
-              <CardContent sx={{ p: 4, textAlign: "center" }}>
-                <Phone color="primary" sx={{ fontSize: 48, mb: 2 }} />
-                <Typography variant="h6" gutterBottom sx={{ fontWeight: 600 }}>
-                  {phoneLabel}
-                </Typography>
-                <Typography variant="body1" color="text.secondary" dir="ltr">
-                  {contact.phone}
-                </Typography>
-              </CardContent>
-            </AnimatedCard>
-          </Grid>
-        </Grid>
-      </Container>
-    </Box>
+    <footer id="contact">
+      <div className="block correspondence">
+        <h2>{t("contact")}</h2>
+        <div className="contact-links">
+          <address>
+            <a href={"https://t.me/" + contact.telegram}>
+              {t("telegram")} <bdi dir="ltr">@{contact.telegram}</bdi>
+            </a>
+            <a href={"tel:" + contact.phone}>
+              {t("phone")} <bdi dir="ltr">{contact.phone}</bdi>
+            </a>
+          </address>
+          <ul aria-label={t("social")}>
+            {socials.map((s) => (
+              <li key={s.id}>
+                <a
+                  className="external"
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {s.platform} <NorthEastRounded />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="sign-off">
+        <Signature />
+        <a className="back" href="#top">
+          {t("back")}
+          <ArrowUpwardRounded />
+        </a>
+      </div>
+    </footer>
   );
 }

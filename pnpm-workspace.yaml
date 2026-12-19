@@ -1,6 +1,12 @@
+allowBuilds:
+  sharp: true
 ignoredBuiltDependencies:
-  - better-sqlite3
-
-onlyBuiltDependencies:
-  - '@prisma/engines'
-  - prisma
+  - "@parcel/watcher"
+  - "@swc/core"
+  - unrs-resolver
+# Next 16.5 supports ESLint 10. These bundled plugins still declare older peers.
+peerDependencyRules:
+  allowedVersions:
+    "eslint-plugin-import>eslint": "10"
+    "eslint-plugin-react>eslint": "10"
+    "eslint-plugin-jsx-a11y>eslint": "10"

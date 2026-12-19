@@ -1,61 +1,49 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ToggleButton, ToggleButtonGroup, Box } from "@mui/material";
-import { useRouter, usePathname } from "next/navigation";
+import LanguageRounded from "@mui/icons-material/LanguageRounded";
+import type { Locale } from "@/i18n/routing";
 
-interface LanguageSwitcherProps {
-  currentLocale: string;
+// A fragment records the last link followed, even after the reader scrolls away.
+// Measure only on activation. Stable IDs work across different line lengths.
+function readingAnchor(link: HTMLAnchorElement) {
+  const header = link.closest("header");
+  if (!header || window.scrollY <= 0) return "";
+
+  // The final sections can share a scroll position on tall screens.
+  const root = document.documentElement;
+  if (root.scrollHeight - window.innerHeight - window.scrollY <= 2) {
+    const active = header.querySelector<HTMLAnchorElement>(
+      'a[aria-current="location"]',
+    );
+    return active?.hash === "#education" ? "education" : "contact";
+  }
+
+  // The opening animation moves a paragraph by 3px. Include the small gap
+  // above the first line so a switch during that movement keeps it open.
+  const edge = header.getBoundingClientRect().bottom + 8;
+  const anchors = document.querySelectorAll<HTMLElement>(
+    "main > section, .entries > li[id], .skills > div[id], main details[open] p[id], footer#contact",
+  );
+  const current = Array.from(anchors).findLast(
+    (item) => item.getBoundingClientRect().top <= edge,
+  );
+  return current && current.id !== "about" ? current.id : "";
 }
 
-export function LanguageSwitcher({ currentLocale }: LanguageSwitcherProps) {
-  const router = useRouter();
-  const pathname = usePathname();
-
-  const handleChange = (
-    _: React.MouseEvent<HTMLElement>,
-    newLocale: string | null
-  ) => {
-    if (newLocale && newLocale !== currentLocale) {
-      const newPath = pathname.replace(`/${currentLocale}`, `/${newLocale}`);
-      router.push(newPath);
-    }
-  };
-
+export function LanguageSwitcher({ locale }: { locale: Locale }) {
+  const target = locale === "fa" ? "en" : "fa";
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.3 }}
+    <a
+      className="language"
+      href={"/" + target}
+      hrefLang={target}
+      lang={target}
+      onClick={(event) => {
+        event.currentTarget.hash = readingAnchor(event.currentTarget);
+      }}
     >
-      <Box>
-        <ToggleButtonGroup
-          value={currentLocale}
-          exclusive
-          onChange={handleChange}
-          size="small"
-          sx={{
-            "& .MuiToggleButton-root": {
-              px: 2,
-              py: 0.5,
-              fontWeight: 600,
-              fontSize: "0.875rem",
-              textTransform: "uppercase",
-              border: "none",
-              "&.Mui-selected": {
-                bgcolor: "primary.main",
-                color: "white",
-                "&:hover": {
-                  bgcolor: "primary.dark",
-                },
-              },
-            },
-          }}
-        >
-          <ToggleButton value="en">EN</ToggleButton>
-          <ToggleButton value="fa">FA</ToggleButton>
-        </ToggleButtonGroup>
-      </Box>
-    </motion.div>
+      <LanguageRounded />
+      {target === "fa" ? "فارسی" : "English"}
+    </a>
   );
 }

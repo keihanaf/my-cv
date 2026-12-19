@@ -1,0 +1,132 @@
+import type { SkillGroup } from "@/lib/domain/models/Profile";
+
+export const skills = [
+  {
+    category: "frontend",
+    items: [
+      "TypeScript",
+      "JavaScript (ES6+)",
+      "HTML5",
+      "CSS3",
+      "Responsive Design",
+      "Web Accessibility",
+      "Core Web Vitals",
+    ],
+  },
+  {
+    category: "react_ecosystem",
+    items: [
+      "React",
+      "Next.js App Router",
+      "React Server Components",
+      "React Native",
+      "Expo",
+      "Redux Toolkit",
+      "React Router",
+      "SWR",
+      "React Hook Form",
+      "Zod",
+    ],
+  },
+  {
+    category: "tanstack",
+    items: [
+      "TanStack Query",
+      "TanStack Table",
+      "TanStack Router",
+      "TanStack Form",
+      "TanStack Store",
+      "TanStack DB",
+    ],
+  },
+  {
+    category: "ui_libraries",
+    items: [
+      "Material UI",
+      "Emotion",
+      "Tailwind CSS",
+      "Ant Design",
+      "Radix UI",
+      "Motion for React",
+      "Recharts",
+      "Chart.js",
+    ],
+  },
+  {
+    category: "backend",
+    items: [
+      "Node.js",
+      "NestJS",
+      "Express.js",
+      "Fastify",
+      "FastAPI",
+      "Microservices",
+      "Backend for Frontend (BFF)",
+    ],
+  },
+  {
+    category: "api",
+    items: [
+      "REST",
+      "GraphQL",
+      "WebSocket",
+      "OpenAPI",
+      "Kong API Gateway",
+      "Role-Based Access Control (RBAC)",
+      "WordPress REST API",
+    ],
+  },
+  {
+    category: "database",
+    items: ["PostgreSQL", "Redis", "SQLite", "pgvector", "MinIO", "S3"],
+  },
+  {
+    category: "messaging",
+    items: ["RabbitMQ", "Apache Kafka", "BullMQ", "Background Workers"],
+  },
+  {
+    category: "ai",
+    items: [
+      "AI Agents",
+      "Model Context Protocol (MCP)",
+      "Retrieval-Augmented Generation (RAG)",
+      "Context Engineering",
+      "Prompt Engineering",
+      "Tool Calling",
+      "Embeddings",
+      "OpenAI Codex SDK",
+      "Spec-Driven Development (SDD)",
+    ],
+  },
+  {
+    category: "devops",
+    items: [
+      "Docker",
+      "Docker Compose",
+      "GitOps",
+      "CI/CD",
+      "GitHub Actions",
+      "Container Registries",
+      "Coolify",
+      "Nginx",
+      "Kubernetes",
+      "Rancher",
+    ],
+  },
+  {
+    category: "testing",
+    items: ["Playwright", "Jest", "React Testing Library", "Lighthouse"],
+  },
+  {
+    category: "tools",
+    items: [
+      "Git",
+      "GitLab",
+      "pnpm Workspaces",
+      "Vite",
+      "Agile",
+      "Scrum",
+      "Technical Leadership",
+    ],
+  },
+] as const satisfies readonly SkillGroup[];

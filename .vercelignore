@@ -1,0 +1,5 @@
+.impeccable/review/
+playwright-report/
+test-results/
+coverage/
+.env*

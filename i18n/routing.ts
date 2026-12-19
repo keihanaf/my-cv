@@ -1,10 +1,10 @@
 import { defineRouting } from "next-intl/routing";
-import { createNavigation } from "next-intl/navigation";
 
 export const routing = defineRouting({
   locales: ["en", "fa"],
   defaultLocale: "en",
+  // The static layout already emits canonical, production-origin alternates.
+  alternateLinks: false,
 });
 
-export const { Link, redirect, usePathname, useRouter } =
-  createNavigation(routing);
+export type Locale = (typeof routing.locales)[number];

@@ -1,4 +1,5 @@
-// Domain Model - Profile Entity
+import type { Month } from "../tenure";
+
 export interface Profile {
   name: string;
   title: string;
@@ -6,43 +7,43 @@ export interface Profile {
   about: string;
 }
 
-export interface Skill {
-  id: string;
-  name: string;
-  category: SkillCategory;
-  level?: number;
+export interface SkillGroup {
+  category:
+    | "frontend"
+    | "react_ecosystem"
+    | "tanstack"
+    | "ui_libraries"
+    | "backend"
+    | "api"
+    | "database"
+    | "messaging"
+    | "ai"
+    | "devops"
+    | "tools"
+    | "testing";
+  items: readonly string[];
 }
 
-export enum SkillCategory {
-  FRONTEND = "frontend",
-  REACT_ECOSYSTEM = "react_ecosystem",
-  TANSTACK = "tanstack",
-  UI_LIBRARIES = "ui_libraries",
-  BACKEND = "backend",
-  API = "api",
-  DATABASE = "database",
-  DEVOPS = "devops",
-  TOOLS = "tools",
-  TESTING = "testing",
-}
-
-export interface Experience {
+export type Experience = {
   id: string;
   company: string;
   position: string;
-  duration: string;
   description?: string;
-  current?: boolean;
-}
+} & (
+  | { current: true; startMonth: Month; durationMonths?: never }
+  | { current?: false; startMonth?: never; durationMonths: number }
+);
 
-export interface Project {
+export type ProjectDetails = {
   id: string;
-  title: string;
-  description: string;
-  url: string;
   type: "main" | "mini";
-  technologies?: string[];
-}
+  owner?: "treata" | "eateasily" | "galaxy" | "personal" | "freelance";
+  technologies?: readonly string[];
+  url?: string;
+};
+
+export type ProjectCopy = { title: string; description: string };
+export type Project = ProjectDetails & ProjectCopy;
 
 export interface Social {
   id: string;
@@ -67,7 +68,7 @@ export interface Contact {
 
 export interface CVData {
   profile: Profile;
-  skills: Skill[];
+  skills: readonly SkillGroup[];
   experiences: Experience[];
   projects: Project[];
   socials: Social[];

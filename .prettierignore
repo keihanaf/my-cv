@@ -1,0 +1,9 @@
+.next
+.vercel
+.impeccable/review
+lib/infrastructure/data
+public
+pnpm-lock.yaml
+playwright-report
+test-results
+next-env.d.ts

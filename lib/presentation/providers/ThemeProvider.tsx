@@ -1,105 +1,37 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useState,
-  ReactNode,
-  useSyncExternalStore,
-} from "react";
-import {
-  ThemeProvider as MUIThemeProvider,
-  createTheme,
-} from "@mui/material/styles";
-import CssBaseline from "@mui/material/CssBaseline";
-import { lightTheme, darkTheme } from "../theme/theme";
-import rtlPlugin from "stylis-plugin-rtl";
-import { CacheProvider } from "@emotion/react";
-import createCache from "@emotion/cache";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
+import { ThemeProvider as MaterialThemeProvider } from "@mui/material/styles";
+import rtlPlugin from "@mui/stylis-plugin-rtl";
 import { prefixer } from "stylis";
-
-type ThemeMode = "light" | "dark";
-
-interface ThemeContextType {
-  mode: ThemeMode;
-  toggleTheme: () => void;
-}
-
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
-
-export const useThemeMode = () => {
-  const context = useContext(ThemeContext);
-  if (!context)
-    throw new Error("useThemeMode must be used within ThemeProvider");
-  return context;
-};
-
-// Create RTL cache
-const cacheRtl = createCache({
-  key: "muirtl",
-  stylisPlugins: [prefixer, rtlPlugin],
-});
-
-// Create LTR cache
-const cacheLtr = createCache({
-  key: "muiltr",
-});
-
-// Custom hook for hydration-safe mounting
-function useHydrated() {
-  return useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false
-  );
-}
-
-// Get initial theme from localStorage
-function getInitialTheme(): ThemeMode {
-  if (typeof window === "undefined") return "light";
-  const savedMode = localStorage.getItem("theme-mode");
-  return (savedMode as ThemeMode) || "light";
-}
-
-interface ThemeProviderProps {
-  children: ReactNode;
-  direction?: "ltr" | "rtl";
-}
+import { useMemo, type ReactNode } from "react";
+import { createAppTheme } from "../theme/theme";
 
 export function ThemeProvider({
   children,
-  direction = "ltr",
-}: ThemeProviderProps) {
-  const hydrated = useHydrated();
-  const [mode, setMode] = useState<ThemeMode>(getInitialTheme);
-
-  const toggleTheme = () => {
-    const newMode = mode === "light" ? "dark" : "light";
-    setMode(newMode);
-    if (typeof window !== "undefined") {
-      localStorage.setItem("theme-mode", newMode);
-    }
-  };
-
-  if (!hydrated) return null;
-
-  const baseTheme = mode === "light" ? lightTheme : darkTheme;
-
-  const theme = createTheme({
-    ...baseTheme,
-    direction,
-  });
-
-  const cache = direction === "rtl" ? cacheRtl : cacheLtr;
-
+  direction,
+}: {
+  children: ReactNode;
+  direction: "ltr" | "rtl";
+}) {
+  const theme = useMemo(() => createAppTheme(direction), [direction]);
+  const rtl = direction === "rtl";
   return (
-    <ThemeContext.Provider value={{ mode, toggleTheme }}>
-      <CacheProvider value={cache}>
-        <MUIThemeProvider theme={theme}>
-          <CssBaseline />
-          {children}
-        </MUIThemeProvider>
-      </CacheProvider>
-    </ThemeContext.Provider>
+    <AppRouterCacheProvider
+      options={{
+        enableCssLayer: true,
+        key: rtl ? "mui-rtl" : "mui",
+        stylisPlugins: rtl ? [prefixer, rtlPlugin] : undefined,
+      }}
+    >
+      <MaterialThemeProvider
+        theme={theme}
+        modeStorageKey="theme-mode"
+        defaultMode="light"
+        disableTransitionOnChange
+      >
+        {children}
+      </MaterialThemeProvider>
+    </AppRouterCacheProvider>
   );
 }

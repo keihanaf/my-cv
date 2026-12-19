@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T07:59:39.708Z",
+  "title": "Design System: Keihan Jafari’s CV",
+  "extensions": {
+    "colorMeta": {
+      "press": {
+        "role": "primary",
+        "displayName": "Ultramarine",
+        "tonalRamp": [
+          "oklch(15% 0.0513 266.3)",
+          "oklch(26% 0.1097 266.3)",
+          "oklch(38% 0.1797 266.3)",
+          "oklch(49% 0.2217 266.3)",
+          "oklch(61% 0.2334 266.3)",
+          "oklch(72% 0.1797 266.3)",
+          "oklch(84% 0.098 266.3)",
+          "oklch(95% 0.0303 266.3)"
+        ]
+      },
+      "blue-deep": {
+        "role": "primary",
+        "displayName": "Deep blue",
+        "tonalRamp": [
+          "oklch(15% 0.0446 266.7)",
+          "oklch(26% 0.0953 266.7)",
+          "oklch(38% 0.1562 266.7)",
+          "oklch(49% 0.1927 266.7)",
+          "oklch(61% 0.2029 266.7)",
+          "oklch(72% 0.1562 266.7)",
+          "oklch(84% 0.0852 266.7)",
+          "oklch(95% 0.0264 266.7)"
+        ]
+      },
+      "on-press": {
+        "role": "neutral",
+        "displayName": "Ivory lettering",
+        "tonalRamp": [
+          "oklch(15% 0.0015 97.3)",
+          "oklch(26% 0.0031 97.3)",
+          "oklch(38% 0.0051 97.3)",
+          "oklch(49% 0.0063 97.3)",
+          "oklch(61% 0.0067 97.3)",
+          "oklch(72% 0.0051 97.3)",
+          "oklch(84% 0.0028 97.3)",
+          "oklch(95% 0.0009 97.3)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Link blue",
+        "tonalRamp": [
+          "oklch(15% 0.0497 265.3)",
+          "oklch(26% 0.1062 265.3)",
+          "oklch(38% 0.174 265.3)",
+          "oklch(49% 0.2147 265.3)",
+          "oklch(61% 0.226 265.3)",
+          "oklch(72% 0.174 265.3)",
+          "oklch(84% 0.0949 265.3)",
+          "oklch(95% 0.0294 265.3)"
+        ]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Periwinkle",
+        "tonalRamp": [
+          "oklch(15% 0.0215 271.9)",
+          "oklch(26% 0.0458 271.9)",
+          "oklch(38% 0.0751 271.9)",
+          "oklch(49% 0.0926 271.9)",
+          "oklch(61% 0.0975 271.9)",
+          "oklch(72% 0.0751 271.9)",
+          "oklch(84% 0.041 271.9)",
+          "oklch(95% 0.0127 271.9)"
+        ]
+      },
+      "cancellation": {
+        "role": "secondary",
+        "displayName": "Vermilion",
+        "tonalRamp": [
+          "oklch(15% 0.0422 32)",
+          "oklch(26% 0.0901 32)",
+          "oklch(38% 0.1477 32)",
+          "oklch(49% 0.1822 32)",
+          "oklch(61% 0.1918 32)",
+          "oklch(72% 0.1477 32)",
+          "oklch(84% 0.0805 32)",
+          "oklch(95% 0.0249 32)"
+        ]
+      },
+      "cancellation-dark": {
+        "role": "secondary",
+        "displayName": "Coral",
+        "tonalRamp": [
+          "oklch(15% 0.0347 30.9)",
+          "oklch(26% 0.074 30.9)",
+          "oklch(38% 0.1213 30.9)",
+          "oklch(49% 0.1497 30.9)",
+          "oklch(61% 0.1575 30.9)",
+          "oklch(72% 0.1213 30.9)",
+          "oklch(84% 0.0662 30.9)",
+          "oklch(95% 0.0205 30.9)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cream paper",
+        "tonalRamp": [
+          "oklch(15% 0.0021 93.6)",
+          "oklch(26% 0.0045 93.6)",
+          "oklch(38% 0.0073 93.6)",
+          "oklch(49% 0.009 93.6)",
+          "oklch(61% 0.0095 93.6)",
+          "oklch(72% 0.0073 93.6)",
+          "oklch(84% 0.004 93.6)",
+          "oklch(95% 0.0012 93.6)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Charcoal ink",
+        "tonalRamp": [
+          "oklch(15% 0.0009 264.5)",
+          "oklch(26% 0.002 264.5)",
+          "oklch(38% 0.0032 264.5)",
+          "oklch(49% 0.004 264.5)",
+          "oklch(61% 0.0042 264.5)",
+          "oklch(72% 0.0032 264.5)",
+          "oklch(84% 0.0018 264.5)",
+          "oklch(95% 0.0005 264.5)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Warm gray",
+        "tonalRamp": [
+          "oklch(15% 0.0014 106.7)",
+          "oklch(26% 0.0031 106.7)",
+          "oklch(38% 0.0051 106.7)",
+          "oklch(49% 0.0062 106.7)",
+          "oklch(61% 0.0066 106.7)",
+          "oklch(72% 0.0051 106.7)",
+          "oklch(84% 0.0028 106.7)",
+          "oklch(95% 0.0009 106.7)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Fine rule",
+        "tonalRamp": [
+          "oklch(15% 0.003 97.5)",
+          "oklch(26% 0.0065 97.5)",
+          "oklch(38% 0.0106 97.5)",
+          "oklch(49% 0.0131 97.5)",
+          "oklch(61% 0.0138 97.5)",
+          "oklch(72% 0.0106 97.5)",
+          "oklch(84% 0.0058 97.5)",
+          "oklch(95% 0.0018 97.5)"
+        ]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Slate paper",
+        "tonalRamp": [
+          "oklch(15% 0.0027 270.8)",
+          "oklch(26% 0.0057 270.8)",
+          "oklch(38% 0.0094 270.8)",
+          "oklch(49% 0.0116 270.8)",
+          "oklch(61% 0.0122 270.8)",
+          "oklch(72% 0.0094 270.8)",
+          "oklch(84% 0.0051 270.8)",
+          "oklch(95% 0.0016 270.8)"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ivory ink",
+        "tonalRamp": [
+          "oklch(15% 0.003 93)",
+          "oklch(26% 0.0064 93)",
+          "oklch(38% 0.0105 93)",
+          "oklch(49% 0.0129 93)",
+          "oklch(61% 0.0136 93)",
+          "oklch(72% 0.0105 93)",
+          "oklch(84% 0.0057 93)",
+          "oklch(95% 0.0018 93)"
+        ]
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "Light gray",
+        "tonalRamp": [
+          "oklch(15% 0.0016 88.7)",
+          "oklch(26% 0.0034 88.7)",
+          "oklch(38% 0.0056 88.7)",
+          "oklch(49% 0.0069 88.7)",
+          "oklch(61% 0.0072 88.7)",
+          "oklch(72% 0.0056 88.7)",
+          "oklch(84% 0.003 88.7)",
+          "oklch(95% 0.0009 88.7)"
+        ]
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Graphite rule",
+        "tonalRamp": [
+          "oklch(15% 0.003 274.6)",
+          "oklch(26% 0.0065 274.6)",
+          "oklch(38% 0.0106 274.6)",
+          "oklch(49% 0.0131 274.6)",
+          "oklch(61% 0.0138 274.6)",
+          "oklch(72% 0.0106 274.6)",
+          "oklch(84% 0.0058 274.6)",
+          "oklch(95% 0.0018 274.6)"
+        ]
+      },
+      "stamp-paper": {
+        "role": "neutral",
+        "displayName": "Stamp edge",
+        "tonalRamp": [
+          "oklch(15% 0.0012 95.1)",
+          "oklch(26% 0.0025 95.1)",
+          "oklch(38% 0.0041 95.1)",
+          "oklch(49% 0.0051 95.1)",
+          "oklch(61% 0.0054 95.1)",
+          "oklch(72% 0.0041 95.1)",
+          "oklch(84% 0.0023 95.1)",
+          "oklch(95% 0.0007 95.1)"
+        ]
+      },
+      "stamp-blue": {
+        "role": "primary",
+        "displayName": "Portrait blue",
+        "tonalRamp": [
+          "oklch(15% 0.0498 267)",
+          "oklch(26% 0.1064 267)",
+          "oklch(38% 0.1744 267)",
+          "oklch(49% 0.2151 267)",
+          "oklch(61% 0.2264 267)",
+          "oklch(72% 0.1744 267)",
+          "oklch(84% 0.0951 267)",
+          "oklch(95% 0.0294 267)"
+        ]
+      },
+      "editor": {
+        "role": "neutral",
+        "displayName": "Editor navy",
+        "tonalRamp": [
+          "oklch(15% 0.0082 272.1)",
+          "oklch(26% 0.0175 272.1)",
+          "oklch(38% 0.0287 272.1)",
+          "oklch(49% 0.0354 272.1)",
+          "oklch(61% 0.0373 272.1)",
+          "oklch(72% 0.0287 272.1)",
+          "oklch(84% 0.0157 272.1)",
+          "oklch(95% 0.0048 272.1)"
+        ]
+      },
+      "code": {
+        "role": "neutral",
+        "displayName": "Code white",
+        "tonalRamp": [
+          "oklch(15% 0.0045 277)",
+          "oklch(26% 0.0096 277)",
+          "oklch(38% 0.0157 277)",
+          "oklch(49% 0.0193 277)",
+          "oklch(61% 0.0204 277)",
+          "oklch(72% 0.0157 277)",
+          "oklch(84% 0.0086 277)",
+          "oklch(95% 0.0026 277)"
+        ]
+      },
+      "editor-focus": {
+        "role": "primary",
+        "displayName": "Editor focus",
+        "tonalRamp": [
+          "oklch(15% 0.0138 272.1)",
+          "oklch(26% 0.0295 272.1)",
+          "oklch(38% 0.0483 272.1)",
+          "oklch(49% 0.0596 272.1)",
+          "oklch(61% 0.0627 272.1)",
+          "oklch(72% 0.0483 272.1)",
+          "oklch(84% 0.0263 272.1)",
+          "oklch(95% 0.0082 272.1)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "English name around the portrait."
+      },
+      "display-fa": {
+        "displayName": "Display · Persian",
+        "purpose": "Persian name in Lalezar."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "English section headings."
+      },
+      "headline-fa": {
+        "displayName": "Headline · Persian",
+        "purpose": "Persian section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "English employer, project and degree titles."
+      },
+      "title-fa": {
+        "displayName": "Title · Persian",
+        "purpose": "Persian employer, project and degree titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "English running text."
+      },
+      "body-fa": {
+        "displayName": "Body · Persian",
+        "purpose": "Persian running text with extra leading."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "English masthead links."
+      },
+      "label-fa": {
+        "displayName": "Label · Persian",
+        "purpose": "Persian masthead links."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "English contact link."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Fixed-width TypeScript samples."
+      }
+    },
+    "shadows": [
+      {
+        "name": "Portrait",
+        "value": "0 10px 24px rgb(65 45 16/0.19), 0 2px 6px rgb(47 39 26/0.15)",
+        "purpose": "Cast from the inset silhouette behind the perforations."
+      },
+      {
+        "name": "Compact menu",
+        "value": "0 15px 20px -20px rgb(26 23 14/0.31)",
+        "purpose": "Separate the menu from the entries beneath it."
+      }
+    ],
+    "motion": [
+      {
+        "name": "Postmark impression",
+        "value": "300ms cubic-bezier(0.17, 0.75, 0.22, 1) 540ms",
+        "purpose": "Press the seal at 17° and draw the waves over 310ms, with the last one starting at 715ms."
+      },
+      {
+        "name": "Portrait tilt",
+        "value": "500ms cubic-bezier(0.15, 0.83, 0.24, 1)",
+        "purpose": "Lift the front 4px and ease from −8° to −3° on hover. The back rests at +4°."
+      },
+      {
+        "name": "Portrait turn",
+        "value": "720ms cubic-bezier(0.22, 0.74, 0.15, 1)",
+        "purpose": "Rotate the paper 180° around Y with 1100px perspective."
+      },
+      {
+        "name": "Postmark release",
+        "value": "opacity 200ms ease-out, transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Move the seal away and fade it as the full-color photo appears."
+      },
+      {
+        "name": "Signature",
+        "value": "380ms ease-out",
+        "purpose": "Sign the portrait on entry and on return to the front. Offset the second stroke by 230ms and finish with the dot. Repeat at the address."
+      },
+      {
+        "name": "Navigation oval",
+        "value": "stroke-dashoffset 360ms ease, opacity 180ms",
+        "purpose": "Draw the current section indicator."
+      },
+      {
+        "name": "Theme icon",
+        "value": "260ms ease-out",
+        "purpose": "Turn the incoming icon from −32° to 0°."
+      },
+      {
+        "name": "Contact arrow",
+        "value": "240ms ease",
+        "purpose": "Move down 3px on hover."
+      },
+      {
+        "name": "Biography chevron",
+        "value": "280ms ease-out",
+        "purpose": "Turn 180° when expanded."
+      },
+      {
+        "name": "Project illustration",
+        "value": "280ms cubic-bezier(0.15, 0.83, 0.24, 1)",
+        "purpose": "Straighten and scale to 1.06 on hover and focus."
+      },
+      {
+        "name": "Reading progress",
+        "value": "scroll(root block), 320ms direction change",
+        "purpose": "Move the small plane along the floating masthead with the document. Mirror its path in Persian. Rest when scrolling stops."
+      },
+      {
+        "name": "Paper plane",
+        "value": "960ms cubic-bezier(0.26, 0.1, 0.38, 1)",
+        "purpose": "Fly once between the seal and sign-off on anchor navigation. Trail six ink marks at 24ms intervals. Never intercept input."
+      },
+      {
+        "name": "Project activation",
+        "value": "340ms ease-out",
+        "purpose": "Press the miniature stamp as its engraving draws or its plate turns."
+      },
+      {
+        "name": "Reduced motion",
+        "value": "none",
+        "purpose": "Remove transitions, keyframes, animated scrolling, the plane and the theme icon turn. Keep the final states visible."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "Narrow masthead",
+        "value": "1130px"
+      },
+      {
+        "name": "Two-column introduction",
+        "value": "1050px"
+      },
+      {
+        "name": "Compact menu and stacked sections",
+        "value": "1000px"
+      },
+      {
+        "name": "Phone cover",
+        "value": "720px"
+      },
+      {
+        "name": "Small project stamps",
+        "value": "375px"
+      },
+      {
+        "name": "Compact contact row",
+        "value": "365px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "KJ signature",
+      "kind": "custom",
+      "refersTo": "signature",
+      "description": "The original two strokes and dot serve as the link to the top of the CV.",
+      "html": "<a href=\"#top\" class=\"ds-signature\" aria-label=\"Keihan Jafari\"><svg width=\"61\" height=\"46\" viewBox=\"0 0 70 52\" fill=\"none\" aria-hidden=\"true\" ><g stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path pathLength=\"1\" stroke-width=\"3.1\" d=\"M7 24C17 11 25 6 25 9L11 41M41 6C31 15 21 20 15 25C20 24 24 31 30 36C36 41 41 40 48 36\" /><path pathLength=\"1\" stroke-width=\"3\" d=\"M37 18C47 13 61 6 60 10C58 19 46 46 33 47C24 48 35 33 63 26\" /></g><circle cx=\"60\" cy=\"38\" r=\"2.6\" fill=\"currentColor\" /></svg></a>",
+      "css": ".ds-signature{display:inline-flex;color:var(--ink, #191a1c)}.ds-signature:is(:hover,:focus-visible){color:var(--accent, #173ed0)}.ds-signature:focus-visible{outline:3px solid var(--accent, #173ed0);outline-offset:4px}"
+    },
+    {
+      "name": "Section navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "The freehand oval marks the section currently in view.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Sections\"><a href=\"#about\" aria-current=\"location\">About Me<svg aria-hidden=\"true\" viewBox=\"0 0 120 44\" preserveAspectRatio=\"none\" ><path pathLength=\"1\" d=\"M98 6C62 -1 9 5 4 22S53 44 91 37 120 10 84 7L62 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" vector-effect=\"non-scaling-stroke\" /></svg></a><a href=\"#experience\">Experience<svg aria-hidden=\"true\" viewBox=\"0 0 120 44\" preserveAspectRatio=\"none\" ><path pathLength=\"1\" d=\"M98 6C62 -1 9 5 4 22S53 44 91 37 120 10 84 7L62 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" vector-effect=\"non-scaling-stroke\" /></svg></a><a href=\"#projects\">Projects<svg aria-hidden=\"true\" viewBox=\"0 0 120 44\" preserveAspectRatio=\"none\" ><path pathLength=\"1\" d=\"M98 6C62 -1 9 5 4 22S53 44 91 37 120 10 84 7L62 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" vector-effect=\"non-scaling-stroke\" /></svg></a></nav>",
+      "css": ".ds-nav{background:var(--paper, #f9f7f0);color:var(--ink, #191a1c);display:flex;flex-wrap:wrap;gap:clamp(1.55rem,2.45vw,2.7rem);padding:0 1rem;font:690 .915rem/1.7 var(--body-font, Manrope, Arial, sans-serif)}.ds-nav a{color:inherit;text-decoration:none;position:relative;display:flex;align-items:center;min-height:44px;transition:color .18s ease}.ds-nav a:hover{color:var(--accent, #173ed0)}.ds-nav svg{position:absolute;inset-inline:-.82rem;transform:rotate(-4deg);pointer-events:none;width:calc(100% + 1.64rem);height:94%;color:var(--accent, #173ed0);stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .36s ease,opacity .18s}.ds-nav a[aria-current] svg{stroke-dashoffset:0;opacity:1}.ds-nav a:focus-visible{outline:3px solid var(--accent, #173ed0);outline-offset:4px}@media(prefers-reduced-motion:reduce){.ds-nav a,.ds-nav svg{transition:none;animation:none}}"
+    },
+    {
+      "name": "Contact link",
+      "kind": "button",
+      "refersTo": "contact",
+      "description": "The filled action jumps to the address at the end of the document.",
+      "html": "<a href=\"#contact\" class=\"ds-contact\">Contact Me<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M11 5v11.17l-4.88-4.88c-.39-.39-1.03-.39-1.42 0s-.39 1.02 0 1.41l6.59 6.59c.39.39 1.02.39 1.41 0l6.59-6.59c.39-.39.39-1.02 0-1.41a.996.996 0 0 0-1.41 0L13 16.17V5c0-.55-.45-1-1-1s-1 .45-1 1\"/></svg></a>",
+      "css": ".ds-contact{display:inline-flex;align-items:center;gap:.65rem;min-height:3.55rem;box-sizing:border-box;padding:6px 1.23rem 6px 1.6rem;border-radius:999px;background:var(--press,#2448e1);color:#fffef9;text-decoration:none;font:750 1rem/1.75 var(--body-font, Manrope, Arial, sans-serif)}.ds-contact:is(:hover,:focus-visible){background:var(--blue-deep,#1932b3);color:#fff}.ds-contact svg{transition:transform .24s ease}.ds-contact:hover svg{transform:translateY(3px)}.ds-contact:focus-visible{outline:3px solid var(--accent, #173ed0);outline-offset:4px}@media(max-width:720px){.ds-contact{min-height:3.18rem;padding-inline:1.3rem 1.15rem}}@media(prefers-reduced-motion:reduce){.ds-contact svg{transition:none;animation:none}}"
+    },
+    {
+      "name": "Turn the portrait",
+      "kind": "button",
+      "refersTo": "turn-control",
+      "description": "The visible corner control sits inside a button covering the full stamp.",
+      "html": "<button class=\"ds-turn\" type=\"button\" aria-label=\"Turn the stamp over to see the photo\" aria-pressed=\"false\"><svg width=\"23\" height=\"23\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M9 12c0 1.66 1.34 3 3 3s3-1.34 3-3-1.34-3-3-3-3 1.34-3 3m4 0c0 .55-.45 1-1 1s-1-.45-1-1 .45-1 1-1 1 .45 1 1\"/><path d=\"M8 10V8H5.09C6.47 5.61 9.05 4 12 4c3.72 0 6.85 2.56 7.74 6h2.06c-.93-4.56-4.96-8-9.8-8-3.27 0-6.18 1.58-8 4.01V4H2v6zm8 4v2h2.91c-1.38 2.39-3.96 4-6.91 4-3.72 0-6.85-2.56-7.74-6H2.2c.93 4.56 4.96 8 9.8 8 3.27 0 6.18-1.58 8-4.01V20h2v-6z\"/></svg></button>",
+      "css": ".ds-turn{display:grid;place-items:center;cursor:pointer;width:42px;height:42px;border-radius:50%;border:1px solid var(--ink, #191a1c);color:var(--ink, #191a1c);background:var(--paper, #f9f7f0);transition:color .22s,background-color .22s,transform .55s cubic-bezier(.2,.8,.2,1)}.ds-turn:is(:hover,:focus-visible){color:var(--paper, #f9f7f0);background:var(--ink, #191a1c)}.ds-turn[aria-pressed=true]{transform:rotate(168deg)}.ds-turn:focus-visible{outline:3px solid var(--accent, #173ed0);outline-offset:8px}@media(max-width:720px){.ds-turn{width:38px;height:38px}.ds-turn svg{width:20px;height:20px}}@media(prefers-reduced-motion:reduce){.ds-turn{transition:none;animation:none}}"
+    },
+    {
+      "name": "Postal cancellation",
+      "kind": "custom",
+      "refersTo": "postmark",
+      "description": "The two inscription arcs, plane and five cancellation lines stay upright in both languages.",
+      "html": "<div dir=\"ltr\" class=\"ds-seal\"><svg aria-hidden=\"true\" class=\"ds-postmark\" viewBox=\"0 0 262 136\" fill=\"none\" stroke=\"currentColor\" ><defs><path id=\"ds-seal-top\" d=\"M22 68a46 46 0 0 1 92 0\" /><path id=\"ds-seal-bottom\" d=\"M13 68a55 55 0 0 0 110 0\" /></defs><g transform=\"rotate(-16 68 68)\"><circle cx=\"68\" cy=\"68\" r=\"63\" stroke-width=\"2.6\" /><circle cx=\"68\" cy=\"68\" r=\"59.5\" /><circle cx=\"68\" cy=\"68\" r=\"40\" stroke-width=\"1.7\" /><circle cx=\"68\" cy=\"68\" r=\"36.5\" /><g fill=\"currentColor\" stroke=\"none\" font-weight=\"800\" text-anchor=\"middle\" ><text font-size=\"13.8\" letter-spacing=\"2\"><textPath href=\"#ds-seal-top\" startOffset=\"50%\"> KEIHAN JAFARI </textPath></text><text font-size=\"11.6\" letter-spacing=\"1.4\"><textPath href=\"#ds-seal-bottom\" startOffset=\"50%\"> FRONTEND ENGINEER </textPath></text><circle cx=\"18\" cy=\"65\" r=\"2.6\" /><circle cx=\"118\" cy=\"65\" r=\"2.6\" /></g><g transform=\"rotate(10 68 68)\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" ><path d=\"M43 64 92 48 73 91 64 73Z\" /><path d=\"M92 48 64 73M58 70 58 86 66 78\" /></g></g><g stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M139 42c24 -16 39 15 64 -1s36 11 56 1\"/><path d=\"M139 55c24 -16 39 15 64 -1s36 11 56 1\"/><path d=\"M139 68c24 -16 39 15 64 -1s36 11 56 1\"/><path d=\"M139 81c24 -16 39 15 64 -1s36 11 56 1\"/><path d=\"M139 94c24 -16 39 15 64 -1s36 11 56 1\"/></g></svg></div>",
+      "css": ".ds-seal{width:min(15rem,90%);padding-block:1.8rem}.ds-postmark{display:block;width:93%;font-family:var(--font-manrope,Manrope),sans-serif;color:var(--cancellation,#d33c23);transform:rotate(17deg)}@media(prefers-reduced-motion:no-preference){.ds-postmark{animation:ds-impression .46s .1s cubic-bezier(.15,.83,.24,1) backwards}}@keyframes ds-impression{from{opacity:.25;transform:translate(-3%,-8%) rotate(9deg) scale(1.21)}62%{opacity:1;transform:rotate(17deg) scale(.97)}to{transform:rotate(17deg)}}"
+    },
+    {
+      "name": "Biography disclosure",
+      "kind": "custom",
+      "refersTo": "biography-toggle",
+      "description": "A native summary reveals the remaining biography. This sample includes its next paragraph.",
+      "html": "<details class=\"ds-bio\"><summary><span class=\"ds-more\">Read more</span><span class=\"ds-less\">Show less</span><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M15.88 9.29 12 13.17 8.12 9.29a.996.996 0 0 0-1.41 0c-.39.39-.39 1.02 0 1.41l4.59 4.59c.39.39 1.02.39 1.41 0l4.59-4.59c.39-.39.39-1.02 0-1.41-.39-.38-1.03-.39-1.42 0\"/></svg></summary><p>With deep expertise in React ecosystem, I architect solutions that prioritize clean code, maintainability, and user experience. My approach combines modern design patterns like SOLID principles, Clean Architecture, and Domain-Driven Design to deliver production-ready applications.</p></details>",
+      "css": ".ds-bio{font:500 1rem/1.77 var(--body-font, Manrope, Arial, sans-serif);color:var(--muted, #494945);max-width:66ch}.ds-bio summary{display:flex;align-items:center;gap:.25rem;cursor:pointer;width:fit-content;list-style:none;color:var(--accent, #173ed0);font-size:.94rem;font-weight:760;min-height:44px}.ds-bio summary::-webkit-details-marker{display:none}.ds-bio summary:hover{text-decoration:underline;text-underline-offset:.32em}.ds-bio[open] .ds-more,.ds-bio:not([open]) .ds-less{display:none}.ds-bio p{margin:.95rem 0 0}.ds-bio svg{transition:transform .28s ease-out}.ds-bio[open] svg{transform:rotate(180deg)}.ds-bio summary:focus-visible{outline:3px solid var(--accent, #173ed0);outline-offset:4px}@media(prefers-reduced-motion:reduce){.ds-bio svg{transition:none;animation:none}}"
+    },
+    {
+      "name": "Main project",
+      "kind": "custom",
+      "refersTo": "project-summary",
+      "description": "The first project is expanded by default. Its blue illustration stays with the same project in either language.",
+      "html": "<details class=\"ds-project\" open><summary><h3><span class=\"ds-plate\" aria-hidden=\"true\"><span class=\"ds-mini\"><svg viewBox=\"0 0 120 134\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><rect x=\"7\" y=\"7\" width=\"106\" height=\"120\" stroke-width=\"1.3\"/><path d=\"M13 44 C46 42 44 -6 65 40 S81 91 107 55\"/><path d=\"M13 48 C46 46 44 -1 65 44 S81 94 107 59\"/><path d=\"M13 52 C46 50 44 4 65 48 S81 97 107 63\"/><path d=\"M13 56 C46 54 44 9 65 52 S81 100 107 67\"/><path d=\"M13 60 C46 58 44 14 65 56 S81 103 107 71\"/><path d=\"M13 64 C46 62 44 19 65 60 S81 106 107 75\"/><path d=\"M13 68 C46 66 44 24 65 64 S81 109 107 79\"/><path d=\"M13 72 C46 70 44 29 65 68 S81 112 107 83\"/><path d=\"M13 76 C46 74 44 34 65 72 S81 115 107 87\"/><path d=\"M13 80 C46 78 44 39 65 76 S81 118 107 91\"/><path d=\"M13 84 C46 82 44 44 65 80 S81 121 107 95\"/><path d=\"M13 88 C46 86 44 49 65 84 S81 124 107 99\"/><path d=\"M13 92 C46 90 44 54 65 88 S81 127 107 103\"/></svg></span></span>iLive Platform</h3></summary><p>A comprehensive live streaming and content platform with real-time features, video playback, and interactive user engagement tools.</p></details>",
+      "css": ".ds-project{color:var(--ink, #191a1c);font:500 1rem/1.7 var(--body-font, Manrope, Arial, sans-serif);--ds-width:clamp(4rem,5.3vw,5.15rem);--ds-gap:1.55rem}.ds-project summary{display:flex;align-items:center;justify-content:space-between;list-style:none;cursor:pointer;gap:.8rem;min-height:4.15rem}.ds-project summary::-webkit-details-marker{display:none}.ds-project h3{display:flex;align-items:center;gap:var(--ds-gap);font:760 clamp(1.24rem,1.66vw,1.5rem)/1.45 var(--body-font, Manrope, Arial, sans-serif);letter-spacing:-.028em;margin:0}.ds-project p{margin:.65rem 0 0;color:var(--muted, #494945);margin-inline-start:calc(var(--ds-width) + var(--ds-gap));max-width:72ch}.ds-project[open] summary,.ds-project summary:hover{color:var(--accent, #173ed0)}.ds-project summary:after{content:\"\";flex:none;width:1rem;height:1rem;background:linear-gradient(currentColor 0 0) center/100% 1.7px no-repeat,linear-gradient(currentColor 0 0) center/1.7px 100% no-repeat;transition:background-size .18s ease}.ds-project[open] summary:after{background-size:100% 1.7px,1.7px 0}.ds-plate{container-type:inline-size;flex:0 0 var(--ds-width);width:var(--ds-width);transform:rotate(-6deg);transition:transform .28s cubic-bezier(.15,.83,.24,1)}.ds-mini{--ds-hole:transparent 2.9cqw,#000 3.25cqw;display:grid;place-items:center;aspect-ratio:8/9;padding:6%;color:#fff9eb;background:#2648df;mask:radial-gradient(circle at top,var(--ds-hole)) top/12.5% 100% repeat-x,radial-gradient(circle at bottom,var(--ds-hole)) bottom/12.5% 100% repeat-x,radial-gradient(circle at left,var(--ds-hole)) left/100% calc(100% / 9) repeat-y,radial-gradient(circle at right,var(--ds-hole)) right/100% calc(100% / 9) repeat-y;mask-composite:intersect}.ds-mini svg{width:100%;height:auto}.ds-project summary:is(:hover,:focus-visible) .ds-plate{transform:rotate(0) scale(1.06)}.ds-project summary:focus-visible{outline:3px solid var(--accent, #173ed0);outline-offset:4px}@media(max-width:720px){.ds-project{--ds-width:3rem;--ds-gap:.95rem}.ds-project h3{font-size:1.12rem}.ds-project p{margin-inline:0}}@media(prefers-reduced-motion:reduce){.ds-plate,.ds-project summary:after{transition:none;animation:none}}"
+    },
+    {
+      "name": "Project destination",
+      "kind": "custom",
+      "refersTo": "external-link",
+      "description": "A separate link leaves the disclosure’s open state unchanged.",
+      "html": "<a class=\"ds-external\" href=\"https://eateasily.net/\" aria-label=\"View Project — EatEasily Homepage\" target=\"_blank\" rel=\"noopener noreferrer\"><span>View Project</span><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M9 6c0 .56.45 1 1 1h5.59L4.7 17.89c-.39.39-.39 1.02 0 1.41s1.02.39 1.41 0L17 8.41V14c0 .55.45 1 1 1s1-.45 1-1V6c0-.55-.45-1-1-1h-8c-.55 0-1 .45-1 1\"/></svg></a>",
+      "css": ".ds-external{display:inline-flex;align-items:center;gap:.32rem;min-height:44px;color:var(--accent, #173ed0);font:700 .91rem/1.7 var(--body-font, Manrope, Arial, sans-serif);text-decoration:none}.ds-external:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.32em}.ds-external:dir(rtl) svg{transform:scaleX(-1)}.ds-external:focus-visible{outline:3px solid var(--accent, #173ed0);outline-offset:4px}@media(max-width:720px){.ds-external{width:44px;justify-content:center}.ds-external span{display:none}.ds-external svg{width:1.28rem;height:1.28rem}}"
+    },
+    {
+      "name": "Code viewer",
+      "kind": "custom",
+      "refersTo": "editor",
+      "description": "Compact excerpt of the first file with the selector, path and copy control on the navy surface.",
+      "html": "<div class=\"ds-editor\" dir=\"ltr\"><div class=\"ds-bar\"><select aria-label=\"Code Showcase\"><option>useApi.ts</option><option>withAuth.tsx</option><option>UserRepository.ts</option><option>ServiceFactory.ts</option><option>useForm.ts</option></select><span>src/hooks/useApi.ts</span><button aria-label=\"Copy code\" type=\"button\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M15 20H5V7c0-.55-.45-1-1-1s-1 .45-1 1v13c0 1.1.9 2 2 2h10c.55 0 1-.45 1-1s-.45-1-1-1m5-4V4c0-1.1-.9-2-2-2H9c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h9c1.1 0 2-.9 2-2m-2 0H9V4h9z\"/></svg></button></div><pre tabindex=\"0\" aria-label=\"src/hooks/useApi.ts\">interface ApiState&lt;T&gt; {&#10;&#32;&#32;data: T | null;&#10;&#32;&#32;loading: boolean;&#10;&#32;&#32;error: Error | null;&#10;}</pre></div>",
+      "css": ".ds-editor{border-radius:.5rem;overflow:hidden;background:#191e31;color:#edf0ff;color-scheme:dark;font:500 1rem/1.7 var(--body-font, Manrope, Arial, sans-serif)}.ds-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.4rem .8rem;border-bottom:1px solid #3c4259}.ds-bar select{font:600 .93rem var(--body-font, Manrope, Arial, sans-serif);color:#f1f7f3;background:#191e31;border:0;padding:.6rem .5rem;min-height:44px;max-width:82%;cursor:pointer}.ds-bar span{font-size:.81rem;color:#c9cce0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.ds-bar button{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#edf0ff;cursor:pointer}.ds-bar button:hover{background:rgb(255 255 255 / .08)}.ds-editor pre{margin:0;overflow:auto;padding:1.25rem;font:.85rem/1.82 SFMono-Regular,Consolas,monospace;text-align:left}.ds-editor :focus-visible{outline:3px solid #c6d3ff;outline-offset:-3px}@media(max-width:720px){.ds-bar span{display:none}.ds-editor pre{padding:1rem;font-size:.78rem}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Signed by Keihan",
+    "overview": "The KJ signature appears three times. It opens the document, signs the portrait in white and closes the contact section in blue. The photograph, the hand-drawn circle around the current section and the small project illustrations give this CV the character of personal correspondence.\n\nThe cover gives the name room. Below it, aligned dates, short lines of text and fine rules let an employer compare jobs and projects. This system covers the public English and Persian pages.",
+    "keyCharacteristics": [
+      "One continuous sheet with a pronounced change of scale after the introduction.",
+      "A perforated portrait with a second face and a vermilion postmark.",
+      "A shared reading order with typesetting specific to each script."
+    ],
+    "rules": [
+      {
+        "name": "The Contrast Rule",
+        "body": "Switch the text accent with the theme. Keep the solid contact fill and the blue portrait print constant.",
+        "section": "colors"
+      },
+      {
+        "name": "The Direction Rule",
+        "body": "Mirror the page grid for Persian. Preserve the orientation of the signature and portrait, and isolate phone numbers, handles, technology lists and code as LTR.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do check that the name, role and contact action remain together on a typical phone in both languages.",
+      "Do test the portrait, menu, disclosures and project links with a keyboard and reduced motion.",
+      "Do preserve the original photograph, signature geometry and CV content."
+    ],
+    "donts": [
+      "Don't mirror the postmark or redraw the KJ mark for Persian.",
+      "Don't hide contact details or project destinations behind a hover effect.",
+      "Don't add shadows and rounded boxes to individual résumé entries."
+    ]
+  }
+}

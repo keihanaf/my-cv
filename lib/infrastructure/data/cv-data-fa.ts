@@ -1,209 +1,58 @@
-import { CVData, SkillCategory } from "@/lib/domain/models/Profile";
+import type { CVData } from "@/lib/domain/models/Profile";
+import { employment } from "./employment";
+import { mainProjects } from "./projects";
+import { skills } from "./skills";
 
 export const cvDataFa: CVData = {
   profile: {
     name: "کیهان جعفری",
-    title: "توسعه‌دهنده فرانت‌اند",
+    title: "مهندس فرانت‌اند",
     image: "/profile.jpg",
-    about: `توسعه‌دهنده فرانت‌اند خلاق و دقیق با اشتیاق فراوان برای ساخت تجربه‌های دیجیتال استثنایی. من در طراحی و پیاده‌سازی برنامه‌های وب و موبایل با کارایی بالا، مقیاس‌پذیر و بصری خیره‌کننده با استفاده از جدیدترین تکنولوژی‌ها تخصص دارم.
+    about: `تخصصم مهندسی فرانت‌اند با React، Next.js و TypeScript است. در ایت‌ایزیلی برای تیم‌های فروش و بازاریابی ابزار می‌سازم. مدیریت محصول، توسعهٔ سرویس‌ها با Node.js و NestJS و خودکارسازی استقرار (DevOps) را هم بر عهده دارم. پیش‌تر تک‌لید فرانت‌اند تریتا بودم.
 
-با تسلط عمیق بر اکوسیستم React، راه‌حل‌هایی معماری می‌کنم که کد تمیز، قابلیت نگهداری و تجربه کاربری را در اولویت قرار می‌دهند. رویکرد من ترکیبی از الگوهای طراحی مدرن مانند اصول SOLID، معماری تمیز و طراحی دامنه‌محور برای ارائه برنامه‌های آماده تولید است.
+«اول با چه کسی تماس بگیرم و چرا؟» برای طراحی سامانهٔ پرورش سرنخ در ایت‌ایزیلی، از همین سؤال کارشناس فروش شروع کردم. مرحلهٔ خرید، دلیل امتیاز هر مخاطب و زمان پیگیری بعدی را کنار هم گذاشتم. حالا کارشناس پیش از تماس می‌بیند مخاطب فقط محصول را دیده یا تا مرحلهٔ پرداخت پیش رفته است.
 
-من از حل مسائل پیچیده، بهینه‌سازی عملکرد و ایجاد رابط‌های کاربری یکپارچه که تأثیر واقعی دارند لذت می‌برم. چه ساخت برنامه‌های بلادرنگ باشد، چه پیاده‌سازی راه‌حل‌های پیشرفته یا طراحی لایه‌های واکنش‌گرا، تعهد و تعالی فنی را به هر پروژه می‌آورم.
+بخشی از کارم این است که همراه تیم‌های فروش، بازاریابی و پشتیبانی تصمیم بگیرم کدام مسئله را زودتر حل کنیم. برای نمونه، در آزمون‌ساز به تیم بازاریابی امکان دادم مسیر سؤال‌ها و شیوهٔ امتیازدهی را خودش تغییر دهد و بعد از انتشار، پاسخ‌ها را بررسی کند.
 
-در حال حاضر روی پیشرفت مهارت‌هایم در توسعه فول‌استک تمرکز دارم و در عین حال به محصولات نوآورانه‌ای که مرزهای امکانات وب را جابجا می‌کنند کمک می‌کنم.`,
+در تریتا، هم تیم فرانت‌اند را هدایت می‌کردم و هم کد می‌زدم. در آی‌لایو، تعامل‌های زندهٔ بینندگان را با WebSocket به پخش‌کنندهٔ ویدئو وصل کردم. در اینتلیو، داشبوردی ساختم که هر سازمان بتواند نمودارهای زندهٔ دستگاه‌هایش را کنار هم بچیند و برای رخدادهای مهم هشدار تعریف کند. راهنمایی توسعه‌دهندگان تیم هم بخشی از مسئولیت روزانه‌ام بود.
+
+در پیاده‌سازی رابط کاربری، داده‌های دریافتی از سرور را با TanStack Query مدیریت می‌کنم و برای ساخت و اعتبارسنجی فرم‌ها از React Hook Form و Zod استفاده می‌کنم. در بخش DevOps، ساخت نسخه‌ها را با GitHub Actions و استقرار سرویس‌ها را با Docker Compose و Coolify خودکار می‌کنم.
+
+در پروژهٔ شخصی‌ام، سِمیا، روی توضیح پیش‌بینی فروش با کمک هوش مصنوعی کار می‌کنم. محاسبهٔ شاخص‌ها را به سرویس تحلیل سپردم تا دستیار بر اساس اعداد محاسبه‌شده توضیح دهد چه تغییری رخ داده و کدام مشتری به پیگیری نیاز دارد. هم‌زمان در مقطع کارشناسی ارشد معماری سیستم‌های کامپیوتری دانشگاه آزاد اسلامی، واحد علوم و تحقیقات، تحصیل می‌کنم.`,
   },
-  skills: [
-    // Frontend Core
-    { id: "1", name: "HTML5", category: SkillCategory.FRONTEND },
-    { id: "2", name: "CSS3", category: SkillCategory.FRONTEND },
-    { id: "3", name: "JavaScript (ES6+)", category: SkillCategory.FRONTEND },
-    { id: "4", name: "TypeScript", category: SkillCategory.FRONTEND },
-
-    // React Ecosystem
-    { id: "5", name: "React", category: SkillCategory.REACT_ECOSYSTEM },
-    { id: "6", name: "Next.js", category: SkillCategory.REACT_ECOSYSTEM },
-    { id: "7", name: "React Native", category: SkillCategory.REACT_ECOSYSTEM },
-    { id: "8", name: "Expo", category: SkillCategory.REACT_ECOSYSTEM },
-    {
-      id: "9",
-      name: "Redux / Redux Toolkit",
-      category: SkillCategory.REACT_ECOSYSTEM,
-    },
-
-    // TanStack
-    { id: "10", name: "TanStack Query", category: SkillCategory.TANSTACK },
-    { id: "11", name: "TanStack Router", category: SkillCategory.TANSTACK },
-    { id: "12", name: "TanStack Table", category: SkillCategory.TANSTACK },
-    { id: "13", name: "TanStack Form", category: SkillCategory.TANSTACK },
-    { id: "14", name: "TanStack Store", category: SkillCategory.TANSTACK },
-    { id: "15", name: "TanStack DB", category: SkillCategory.TANSTACK },
-
-    // UI Libraries
-    {
-      id: "16",
-      name: "MUI (Material-UI)",
-      category: SkillCategory.UI_LIBRARIES,
-    },
-    { id: "17", name: "Ant Design", category: SkillCategory.UI_LIBRARIES },
-    { id: "18", name: "TailwindCSS", category: SkillCategory.UI_LIBRARIES },
-    { id: "19", name: "Framer Motion", category: SkillCategory.UI_LIBRARIES },
-
-    // Backend & Runtime
-    { id: "20", name: "Node.js", category: SkillCategory.BACKEND },
-    { id: "21", name: "Express.js", category: SkillCategory.BACKEND },
-
-    // API & Communication
-    { id: "22", name: "REST API", category: SkillCategory.API },
-    { id: "23", name: "GraphQL", category: SkillCategory.API },
-    { id: "24", name: "WebSocket", category: SkillCategory.API },
-
-    // Database & ORM
-    { id: "25", name: "PostgreSQL", category: SkillCategory.DATABASE },
-    { id: "26", name: "SQLite", category: SkillCategory.DATABASE },
-    { id: "27", name: "Prisma ORM", category: SkillCategory.DATABASE },
-    { id: "28", name: "Redis", category: SkillCategory.DATABASE },
-
-    // DevOps & Tools
-    { id: "29", name: "Docker", category: SkillCategory.DEVOPS },
-    { id: "30", name: "Git", category: SkillCategory.DEVOPS },
-    { id: "31", name: "GitLab", category: SkillCategory.DEVOPS },
-    { id: "32", name: "CI/CD", category: SkillCategory.DEVOPS },
-    { id: "33", name: "Rancher", category: SkillCategory.DEVOPS },
-
-    // Tools
-    { id: "34", name: "RabbitMQ", category: SkillCategory.TOOLS },
-    { id: "35", name: "WordPress REST API", category: SkillCategory.TOOLS },
-
-    // Testing
-    { id: "36", name: "Jest", category: SkillCategory.TESTING },
-    {
-      id: "37",
-      name: "React Testing Library",
-      category: SkillCategory.TESTING,
-    },
-  ],
+  skills,
   experiences: [
     {
-      id: "1",
-      company: "تریتا",
-      position: "تک لید فرانت‌اند",
-      duration: "۱ سال و ۷ ماه",
-      current: true,
+      ...employment.eateasily,
+      company: "ایت‌ایزیلی",
+      position: "توسعه‌دهندهٔ فول‌استک، مدیر محصول و مسئول DevOps",
       description:
-        "رهبری تیم فرانت‌اند به عنوان تک لید. فعالیت در تمام حوزه‌ها شامل وب، موبایل و توسعه فول‌استک. ساخت برنامه‌های مقیاس‌پذیر و منتورینگ اعضای تیم.",
+        "با تیم‌های فروش، بازاریابی و پشتیبانی اولویت‌های محصول را مشخص می‌کنم. آزمون‌ساز، سامانهٔ پرورش سرنخ و CRM را توسعه دادم تا این تیم‌ها مسیر مشتری را از اولین پاسخ تا ثبت‌نام و دریافت خدمات پیگیری کنند. توسعهٔ سرویس‌های Node.js و NestJS و استقرار آن‌ها را هم بر عهده دارم.",
     },
     {
-      id: "2",
-      company: "بانیکو – بنی ارتباطات ماهان",
-      position: "توسعه‌دهنده فرانت‌اند",
-      duration: "۳ ماه",
-      current: false,
+      ...employment.treata,
+      company: "تریتا",
+      position: "تک‌لید فرانت‌اند و مهندس فرانت‌اند",
       description:
-        "توسعه سیستم‌های گیمیفیکیشن و تجربه‌های کاربری تعاملی. کار با Rancher برای مدیریت کانتینرها و استقرار.",
+        "تیم فرانت‌اند محصولات وب و موبایل را هدایت کردم و به توسعه‌دهندگان تیم مشاورهٔ فنی دادم. رابط پخش زندهٔ آی‌لایو و داشبورد مدیریت دستگاه‌های اینتلیو را توسعه دادم. در تیم چابک (Agile) با چارچوب Scrum کار می‌کردیم و استقرار برنامه‌ها روی Kubernetes را با Rancher مدیریت می‌کردم.",
+    },
+    {
+      ...employment.banico,
+      company: "بانیکو – بنی ارتباطات ماهان",
+      position: "توسعه‌دهندهٔ فرانت‌اند",
+      description:
+        "قابلیت‌های بازی‌وارسازی را در رابط کاربری محصولات بانیکو پیاده‌سازی کردم.",
+    },
+    {
+      ...employment.galaxy,
+      company: "گلکسی کامیونیتی",
+      position: "توسعه‌دهندهٔ فرانت‌اند سرور نقش‌آفرینی FiveM",
+      description:
+        "رابط گوشی داخل بازی، پنل مدیریت و نمایشگر وضعیت بازیکن را از روی طرح‌های Figma با React پیاده‌سازی کردم. با تیم سرور، این رابط‌ها را از طریق FiveM NUI به رویدادهای زندهٔ بازی GTA متصل کردم.",
     },
   ],
   projects: [
-    {
-      id: "1",
-      title: "پلتفرم آی‌لایو",
-      description:
-        "پلتفرم جامع پخش زنده و محتوا با قابلیت‌های بلادرنگ، پخش ویدیو و ابزارهای تعامل کاربر.",
-      url: "https://app.ilive.ir",
-      type: "main",
-      technologies: [
-        "React",
-        "JavaScript",
-        "Redux",
-        "React Query",
-        "WebSocket",
-        "Microservices",
-        "Micro Frontend",
-      ],
-    },
-    {
-      id: "6",
-      title: "پلتفرم CRM",
-      description:
-        "سیستم مدیریت ارتباط با مشتری مبتنی بر معماری میکروسرویس با سرویس‌های بک‌اند متعدد.",
-      url: "https://github.com/keihanaf/customer-relationship-management",
-      type: "main",
-      technologies: [
-        "Next.js",
-        "TypeScript",
-        "Dart",
-        "FastAPI",
-        "Node.js",
-        "Microservices",
-      ],
-    },
-    {
-      id: "7",
-      title: "پلتفرم اینتلیو",
-      description:
-        "داشبورد مدرن IoT و پلتفرم مدیریتی RTL-first ساخته شده در سازمان تریتا. شامل چندمست_rentه‌سازی مبتنی بر tenant، مدیریت دستگاه‌ها و gateway‌ها، آنالیتیکس با چارت‌های لحظه‌ای، قوانین هشدار، کانال‌های پیام‌رسانی، داشبورد drag-and-drop، پشتیبانی PWA و استقرار production-ready با Docker + Nginx.",
-      url: "https://app.intelio.ir",
-      type: "main",
-      technologies: [
-        "React 19",
-        "Vite",
-        "TanStack Query",
-        "Redux Toolkit",
-        "Tailwind CSS",
-        "React Router",
-        "Zod",
-        "Chart.js",
-        "Docker",
-        "Nginx",
-      ],
-    },
-    {
-      id: "8",
-      title: "کارتینا واچ",
-      description:
-        "پروژه فریلنسری فول‌استک که کاملاً توسط خودم ساخته شده — اپلیکیشن وب مدرن فروشگاهی با رندر سمت سرور، مدیریت پایگاه داده و پنل مدیریت کامل.",
-      url: "https://kartina-watch.ir",
-      type: "main",
-      technologies: [
-        "Next.js",
-        "TypeScript",
-        "PostgreSQL",
-        "Prisma",
-        "TailwindCSS",
-      ],
-    },
-    {
-      id: "9",
-      title: "لندینگ آی‌لایو",
-      description:
-        "صفحه فرود پلتفرم آی‌لایو، ساخته شده با Next.js و متصل به بک‌اند WordPress CMS برای مدیریت محتوا.",
-      url: "https://demo.ilive.ir",
-      type: "main",
-      technologies: ["Next.js", "WordPress CMS", "REST API"],
-    },
-    {
-      id: "10",
-      title: "لندینگ اینتلیو",
-      description:
-        "صفحه فرود پلتفرم اینتلیو، ساخته شده با Next.js و متصل به بک‌اند WordPress CMS برای مدیریت محتوا.",
-      url: "https://demo.intelio.ir",
-      type: "main",
-      technologies: ["Next.js", "WordPress CMS", "REST API"],
-    },
-    {
-      id: "11",
-      title: "پنل‌های مدیریت QCK",
-      description:
-        "مجموعه ۵ پنل مدیریتی برای پلتفرم‌های مختلف. در حال حاضر قابل مشاهده عمومی نیست — برای نمایش در دسترس است.",
-      url: "",
-      type: "main",
-      technologies: [
-        "React",
-        "TypeScript",
-        "Ant Design",
-        "TanStack Query",
-      ],
-    },
+    ...mainProjects("fa"),
     {
       id: "2",
       title: "معماری فیچر تاگل",
@@ -248,7 +97,6 @@ export const cvDataFa: CVData = {
         "React 19",
         "Tailwind CSS",
         "PostgreSQL",
-        "Prisma",
         "Web Audio API",
         "Recharts",
       ],
@@ -286,11 +134,18 @@ export const cvDataFa: CVData = {
   ],
   education: [
     {
+      id: "masters",
+      degree: "کارشناسی ارشد",
+      institution: "دانشگاه آزاد اسلامی، واحد علوم و تحقیقات",
+      major: "معماری سیستم‌های کامپیوتری",
+      status: "دانشجوی فعلی",
+    },
+    {
       id: "1",
       degree: "کارشناسی",
       institution: "دانشگاه آزاد اسلامی کرج",
       major: "مهندسی نرم‌افزار کامپیوتر",
-      status: "دانشجوی فعلی",
+      status: "فارغ‌التحصیل پایان اسفند ۱۴۰۴ · ۴ سال",
     },
   ],
   contact: {

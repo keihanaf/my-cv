@@ -1,21 +1,100 @@
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+@layer reset, mui;
+
+:root {
+  --body-font: var(--font-manrope), Arial, sans-serif;
+  --display-font: var(--font-newsreader, Georgia), Georgia, serif;
+  --paper: var(--mui-palette-background-default);
+  --ink: var(--mui-palette-text-primary);
+  --muted: var(--mui-palette-text-secondary);
+  --accent: var(--mui-palette-primary-main);
+  --line: var(--mui-palette-divider);
+  --tint: color-mix(in srgb, var(--accent) 6%, var(--paper));
+  scroll-padding-block-start: 2rem;
+  color-scheme: light;
+  scrollbar-color: var(--muted) var(--paper);
+  caret-color: var(--accent);
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+:root.dark {
+  color-scheme: dark;
+}
+:root[dir="rtl"] {
+  --body-font: var(--font-vazirmatn), var(--font-manrope), sans-serif;
+  --display-font: var(--body-font);
 }
 
-body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  body,
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol,
+  dl,
+  dd,
+  pre,
+  figure {
+    margin: 0;
+  }
+  body {
+    font: 500 1rem/1.7 var(--body-font);
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  :lang(fa) body {
+    line-height: 1.95;
+    font-weight: 400;
+  }
+  ul,
+  ol {
+    list-style: none;
+    padding: 0;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+    text-underline-offset: 0.25em;
+  }
+  button,
+  input {
+    font: inherit;
+  }
+  button {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  ::selection {
+    color: var(--paper);
+    background: var(--accent);
+  }
 }
-
-a {
-  color: inherit;
-  text-decoration: none;
+:focus-visible,
+.Mui-focusVisible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

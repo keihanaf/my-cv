@@ -1,62 +1,73 @@
-import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
-import { notFound } from "next/navigation";
-import { Inter } from "next/font/google";
-import localFont from "next/font/local";
+import type { Metadata } from "next";
+import { languages, siteOrigin } from "@/lib/site";
+import InitColorSchemeScript from "@mui/material/InitColorSchemeScript";
+import { routing } from "@/i18n/routing";
+import { resolveLocale } from "@/i18n/locale";
+import { getCV } from "@/lib/infrastructure/get-cv";
 import { ThemeProvider } from "@/lib/presentation/providers/ThemeProvider";
-import { Box } from "@mui/material";
-import { VisitorTracker } from "@/lib/presentation/components/VisitorTracker";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const vazirmatn = localFont({
-  src: "../fonts/Vazirmatn-Regular.woff2",
-  variable: "--font-vazirmatn",
-  display: "swap",
-});
-
-const locales = ["en", "fa"];
+import { lalezar, manrope, newsreader, vazirmatn } from "../fonts";
+import "../globals.css";
+import "./cv.css";
+import "./masthead.css";
+import "./cover.css";
+import "./postage.css";
+import "./motion.css";
 
 export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const locale = resolveLocale((await params).locale);
+  const { profile } = getCV(locale);
+  const title = profile.name + " - " + profile.title;
+  const description = profile.about.split("\n")[0];
+  return {
+    metadataBase: new URL(siteOrigin),
+    title,
+    description,
+    alternates: {
+      canonical: "/" + locale,
+      languages,
+    },
+    openGraph: {
+      title,
+      description,
+      type: "profile",
+      url: "/" + locale,
+      locale: locale === "fa" ? "fa_IR" : "en_US",
+      images: [{ url: profile.image, alt: profile.name }],
+    },
+  };
 }
 
 export default async function LocaleLayout({
   children,
   params,
-}: {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
-
-  if (!locales.includes(locale)) {
-    notFound();
-  }
-
-  const messages = await getMessages();
-  const isRtl = locale === "fa";
+}: LayoutProps<"/[locale]">) {
+  const locale = resolveLocale((await params).locale);
+  const direction = locale === "fa" ? "rtl" : "ltr";
+  const displayFont =
+    locale === "fa"
+      ? vazirmatn.variable + " " + lalezar.variable
+      : newsreader.variable;
 
   return (
-    <html lang={locale} dir={isRtl ? "rtl" : "ltr"}>
-      <body
-        className={isRtl ? vazirmatn.variable : inter.variable}
-        style={{
-          fontFamily: isRtl ? "var(--font-vazirmatn)" : "var(--font-inter)",
-          margin: 0,
-          padding: 0,
-        }}
-      >
-        <NextIntlClientProvider messages={messages}>
-          <ThemeProvider direction={isRtl ? "rtl" : "ltr"}>
-            <VisitorTracker />
-            <Box sx={{ minHeight: "100vh" }}>{children}</Box>
-          </ThemeProvider>
-        </NextIntlClientProvider>
+    <html
+      lang={locale}
+      dir={direction}
+      suppressHydrationWarning
+      className={manrope.variable + " " + displayFont}
+    >
+      <body>
+        <InitColorSchemeScript
+          attribute="class"
+          defaultMode="light"
+          modeStorageKey="theme-mode"
+        />
+        <ThemeProvider direction={direction}>{children}</ThemeProvider>
       </body>
     </html>
   );

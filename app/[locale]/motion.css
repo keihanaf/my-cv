@@ -1,0 +1,177 @@
+/* The document is always complete at rest, in print and with motion disabled. */
+.mail-flight {
+  display: none;
+  pointer-events: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .portrait {
+    animation: lay-paper 460ms cubic-bezier(0.16, 0.8, 0.24, 1);
+  }
+  #contact:target .sign-off > svg {
+    --pen-start: 800ms;
+  }
+  .portrait[data-reversed="false"] .stamp-signature,
+  #contact:target .sign-off > svg {
+    & path {
+      stroke-dasharray: 1;
+      animation: draw-ink 380ms var(--pen-start, 160ms) ease-out backwards;
+    }
+    & path:nth-child(2) {
+      animation-delay: calc(var(--pen-start, 160ms) + 230ms);
+    }
+    & circle {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: dot-ink 160ms calc(var(--pen-start, 160ms) + 520ms) ease-out
+        backwards;
+    }
+  }
+  .portrait[data-reversed="false"] .postmark {
+    animation: press-seal 300ms 540ms cubic-bezier(0.17, 0.75, 0.22, 1)
+      backwards;
+  }
+  .portrait[data-reversed="false"] .seal-waves path {
+    stroke-dasharray: 1;
+    animation: draw-ink 310ms 650ms ease-out backwards;
+  }
+  .portrait[data-reversed="false"] .seal-waves path:nth-child(even) {
+    animation-delay: 685ms;
+  }
+  .portrait[data-reversed="false"] .seal-waves path:last-child {
+    animation-delay: 715ms;
+  }
+
+  .projects details[open] .mini-print {
+    animation: press-paper 340ms ease-out;
+  }
+  /* A single gap travels along the normalized lines on opening. One full
+     dash cycle keeps both resting states identical, including the first paint. */
+  .plate-lines {
+    stroke-dasharray: 1 0.28;
+    stroke-dashoffset: 1.28;
+  }
+  .projects details[open] .plate-lines {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 420ms ease-out;
+  }
+  .rosette {
+    transform-origin: 60px 67px;
+  }
+  .projects details[open] :is(.rosette, .watch-hands) {
+    animation: turn-plate 560ms cubic-bezier(0.19, 0.8, 0.22, 1);
+  }
+  .projects details[open] p,
+  .bio details[open] p {
+    animation: unfold-note 240ms ease-out;
+  }
+
+  /* Only the plane and its six ink marks move. Never capture input or extend the page. */
+  .mail-flight[data-returning] {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    contain: strict;
+    overflow: clip;
+    color: var(--cancellation);
+  }
+  .mail-flight > * {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    offset-path: var(--route, none);
+    offset-anchor: center;
+  }
+  .mail-flight[data-returning="true"] > * {
+    offset-rotate: reverse;
+  }
+  .mail-flight svg {
+    width: clamp(44px, 5vw, 66px);
+    height: auto;
+    fill: var(--paper);
+  }
+  .mail-flight span {
+    width: 9px;
+    height: 2.5px;
+    border-radius: 999px;
+    background: currentColor;
+  }
+  .mail-flight span:nth-last-child(-n + 4) {
+    width: 6px;
+    color: color-mix(in srgb, var(--cancellation) 68%, transparent);
+  }
+  .mail-flight span:nth-last-child(-n + 2) {
+    width: 3px;
+    color: color-mix(in srgb, var(--cancellation) 42%, transparent);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .portrait[data-reversed="false"]:hover {
+    transform: rotate(-3deg) translateY(-4px);
+  }
+}
+
+@keyframes lay-paper {
+  from {
+    translate: 4px -12px;
+    rotate: 5deg;
+  }
+  70% {
+    translate: 0 1px;
+    rotate: -0.6deg;
+  }
+}
+@keyframes draw-ink {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes dot-ink {
+  from {
+    scale: 0;
+  }
+  65% {
+    scale: 1.35;
+  }
+}
+@keyframes press-seal {
+  from {
+    opacity: 0;
+    transform: translate(-3%, -8%) rotate(12deg) scale(1.19);
+  }
+  42% {
+    opacity: 1;
+    transform: rotate(17deg) scale(0.965);
+  }
+  to {
+    transform: rotate(17deg);
+  }
+}
+@keyframes press-paper {
+  32% {
+    transform: scale(0.9) rotate(-2deg);
+  }
+  68% {
+    transform: scale(1.035);
+  }
+}
+@keyframes turn-plate {
+  from {
+    transform: rotate(-75deg);
+  }
+  to {
+    transform: rotate(0);
+  }
+}
+@keyframes unfold-note {
+  from {
+    opacity: 0.64;
+    transform: translateY(-3px);
+  }
+}

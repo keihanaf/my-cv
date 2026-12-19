@@ -1,5 +1,55 @@
 {
   "common": {
     "loading": "Loading..."
+  },
+  "cv": {
+    "showPhoto": "Turn the stamp over to see the photo",
+    "showStamp": "Turn the stamp back",
+    "about": "About Me",
+    "experience": "Experience",
+    "current": "Current",
+    "projects": "Projects",
+    "mainProjects": "Main Projects",
+    "miniProjects": "Mini Projects",
+    "viewProject": "View Project",
+    "skills": "Skills",
+    "code": "Code Showcase",
+    "social": "Social Media",
+    "contact": "Contact Me",
+    "telegram": "Telegram",
+    "phone": "Phone",
+    "education": "Education",
+    "more": "Read more",
+    "less": "Show less",
+    "skip": "Skip to content",
+    "nav": "Sections",
+    "menu": "Menu",
+    "back": "Back to top",
+    "theme": "Dark mode",
+    "copy": "Copy code",
+    "copied": "Code copied to clipboard!",
+    "copyFailed": "Copy failed. Select the code and copy it manually.",
+    "categories": {
+      "frontend": "Frontend Engineering",
+      "react_ecosystem": "React & Next.js",
+      "tanstack": "TanStack",
+      "ui_libraries": "UI & Visualization",
+      "backend": "Backend & Runtime",
+      "api": "API & Communication",
+      "database": "Data & Storage",
+      "devops": "DevOps & Delivery",
+      "tools": "Tools & Practices",
+      "testing": "Testing & Performance",
+      "messaging": "Queues & Events",
+      "ai": "AI & Agents"
+    },
+    "owners": {
+      "treata": "Treata",
+      "eateasily": "EatEasily",
+      "galaxy": "Galaxy Community",
+      "personal": "Personal project",
+      "freelance": "Freelance"
+    },
+    "confidential": "Link withheld for confidentiality"
   }
 }

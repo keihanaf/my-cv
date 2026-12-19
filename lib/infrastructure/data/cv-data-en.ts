@@ -1,209 +1,58 @@
-import { CVData, SkillCategory } from "@/lib/domain/models/Profile";
+import type { CVData } from "@/lib/domain/models/Profile";
+import { employment } from "./employment";
+import { mainProjects } from "./projects";
+import { skills } from "./skills";
 
 export const cvDataEn: CVData = {
   profile: {
     name: "Keihan Jafari",
-    title: "Frontend Developer",
+    title: "Frontend Engineer",
     image: "/profile.jpg",
-    about: `Creative and detail-oriented Frontend Developer with a strong passion for building exceptional digital experiences. I specialize in crafting high-performance, scalable, and visually stunning web and mobile applications using cutting-edge technologies.
+    about: `I specialize in frontend engineering with React, Next.js and TypeScript. At EatEasily, I combine product management and DevOps with hands-on development of sales tools and their Node.js and NestJS APIs. I previously led the frontend team at Treata.
 
-With deep expertise in React ecosystem, I architect solutions that prioritize clean code, maintainability, and user experience. My approach combines modern design patterns like SOLID principles, Clean Architecture, and Domain-Driven Design to deliver production-ready applications.
+“Who should I call first, and why?” I started with that question when designing Leads Hub at EatEasily. I brought each prospect’s buying stage, the reasons behind their score and the next follow-up into one view. Before picking up the phone, a sales rep can tell whether someone viewed a product or made it as far as checkout.
 
-I thrive on solving complex problems, optimizing performance, and creating seamless user interfaces that make a real impact. Whether it's building real-time applications, implementing sophisticated solutions, or designing responsive layouts, I bring dedication and technical excellence to every project.
+I work with sales, marketing and support to decide which problems to solve first. In the quiz builder, for example, I gave marketers control over how questions branch and how answers are scored. They can publish a quiz and review the responses themselves.
 
-Currently focused on advancing my skills in full-stack development while contributing to innovative products that push the boundaries of what's possible on the web.`,
+At Treata, I led the frontend team while still writing code. For iLive, I used WebSocket to keep viewer interactions in sync with live video. For Intelio, I built a dashboard where each organization could arrange live charts for its devices and set alerts. I also mentored developers across our web and mobile projects.
+
+I use TanStack Query to manage server data and React Hook Form with Zod to build and validate forms. My DevOps work includes automating builds with GitHub Actions and deploying services with Docker Compose and Coolify.
+
+In my personal project, Semiya, I’m exploring how an AI assistant can explain sales forecasts. A dedicated analytics service calculates the figures. The assistant uses them to explain what changed and suggest which customers to follow up with. I’m also pursuing a master’s degree in Computer Systems Architecture at Islamic Azad University, Science and Research Branch.`,
   },
-  skills: [
-    // Frontend Core
-    { id: "1", name: "HTML5", category: SkillCategory.FRONTEND },
-    { id: "2", name: "CSS3", category: SkillCategory.FRONTEND },
-    { id: "3", name: "JavaScript (ES6+)", category: SkillCategory.FRONTEND },
-    { id: "4", name: "TypeScript", category: SkillCategory.FRONTEND },
-
-    // React Ecosystem
-    { id: "5", name: "React", category: SkillCategory.REACT_ECOSYSTEM },
-    { id: "6", name: "Next.js", category: SkillCategory.REACT_ECOSYSTEM },
-    { id: "7", name: "React Native", category: SkillCategory.REACT_ECOSYSTEM },
-    { id: "8", name: "Expo", category: SkillCategory.REACT_ECOSYSTEM },
-    {
-      id: "9",
-      name: "Redux / Redux Toolkit",
-      category: SkillCategory.REACT_ECOSYSTEM,
-    },
-
-    // TanStack
-    { id: "10", name: "TanStack Query", category: SkillCategory.TANSTACK },
-    { id: "11", name: "TanStack Router", category: SkillCategory.TANSTACK },
-    { id: "12", name: "TanStack Table", category: SkillCategory.TANSTACK },
-    { id: "13", name: "TanStack Form", category: SkillCategory.TANSTACK },
-    { id: "14", name: "TanStack Store", category: SkillCategory.TANSTACK },
-    { id: "15", name: "TanStack DB", category: SkillCategory.TANSTACK },
-
-    // UI Libraries
-    {
-      id: "16",
-      name: "MUI (Material-UI)",
-      category: SkillCategory.UI_LIBRARIES,
-    },
-    { id: "17", name: "Ant Design", category: SkillCategory.UI_LIBRARIES },
-    { id: "18", name: "TailwindCSS", category: SkillCategory.UI_LIBRARIES },
-    { id: "19", name: "Framer Motion", category: SkillCategory.UI_LIBRARIES },
-
-    // Backend & Runtime
-    { id: "20", name: "Node.js", category: SkillCategory.BACKEND },
-    { id: "21", name: "Express.js", category: SkillCategory.BACKEND },
-
-    // API & Communication
-    { id: "22", name: "REST API", category: SkillCategory.API },
-    { id: "23", name: "GraphQL", category: SkillCategory.API },
-    { id: "24", name: "WebSocket", category: SkillCategory.API },
-
-    // Database & ORM
-    { id: "25", name: "PostgreSQL", category: SkillCategory.DATABASE },
-    { id: "26", name: "SQLite", category: SkillCategory.DATABASE },
-    { id: "27", name: "Prisma ORM", category: SkillCategory.DATABASE },
-    { id: "28", name: "Redis", category: SkillCategory.DATABASE },
-
-    // DevOps & Tools
-    { id: "29", name: "Docker", category: SkillCategory.DEVOPS },
-    { id: "30", name: "Git", category: SkillCategory.DEVOPS },
-    { id: "31", name: "GitLab", category: SkillCategory.DEVOPS },
-    { id: "32", name: "CI/CD", category: SkillCategory.DEVOPS },
-    { id: "33", name: "Rancher", category: SkillCategory.DEVOPS },
-
-    // Tools
-    { id: "34", name: "RabbitMQ", category: SkillCategory.TOOLS },
-    { id: "35", name: "WordPress REST API", category: SkillCategory.TOOLS },
-
-    // Testing
-    { id: "36", name: "Jest", category: SkillCategory.TESTING },
-    {
-      id: "37",
-      name: "React Testing Library",
-      category: SkillCategory.TESTING,
-    },
-  ],
+  skills,
   experiences: [
     {
-      id: "1",
-      company: "Treata",
-      position: "Frontend Tech Lead",
-      duration: "1 year and 7 months",
-      current: true,
+      ...employment.eateasily,
+      company: "EatEasily",
+      position: "Full-Stack Developer · Product Manager · DevOps Engineer",
       description:
-        "Leading the frontend team as Tech Lead. Working across all areas including web, mobile, and full-stack development. Building scalable applications and mentoring team members.",
+        "I set product priorities with sales, marketing and support teams. I developed a quiz builder, lead nurturing workflows and a CRM so staff can follow customers from their first response through enrollment and support. I also develop and deploy the Node.js and NestJS services behind these tools.",
     },
     {
-      id: "2",
+      ...employment.treata,
+      company: "Treata",
+      position: "Frontend Tech Lead & Frontend Engineer",
+      description:
+        "I led the frontend team across web and mobile, mentored developers and built the live video interface for iLive and the device management dashboard for Intelio. Our Agile team worked in Scrum sprints. I used Rancher to manage application deployments on Kubernetes.",
+    },
+    {
+      ...employment.banico,
       company: "Banico – Bani Ertebatat Mahan",
       position: "Frontend Developer",
-      duration: "3 months",
-      current: false,
       description:
-        "Developed gamification systems and interactive user experiences. Worked with Rancher for container orchestration and deployment.",
+        "I built interactive features that brought game mechanics into Banico’s products.",
+    },
+    {
+      ...employment.galaxy,
+      company: "Galaxy Community",
+      position: "Frontend Developer · FiveM Roleplay Server",
+      description:
+        "I turned Figma designs into a phone interface, an admin dashboard and a heads-up display for a GTA roleplay server. I worked with the server team to connect the React components to live game events through FiveM NUI.",
     },
   ],
   projects: [
-    {
-      id: "1",
-      title: "iLive Platform",
-      description:
-        "A comprehensive live streaming and content platform with real-time features, video playback, and interactive user engagement tools.",
-      url: "https://app.ilive.ir",
-      type: "main",
-      technologies: [
-        "React",
-        "JavaScript",
-        "Redux",
-        "React Query",
-        "WebSocket",
-        "Microservices",
-        "Micro Frontend",
-      ],
-    },
-    {
-      id: "6",
-      title: "CRM Platform",
-      description:
-        "A microservices-based Customer Relationship Management system built with a distributed architecture and multiple backend services.",
-      url: "https://github.com/keihanaf/customer-relationship-management",
-      type: "main",
-      technologies: [
-        "Next.js",
-        "TypeScript",
-        "Dart",
-        "FastAPI",
-        "Node.js",
-        "Microservices",
-      ],
-    },
-    {
-      id: "7",
-      title: "Intelio Platform",
-      description:
-        "A modern RTL-first IoT dashboard and administrative platform built at Treata. Features tenant-aware multi-tenancy, device and gateway management, analytics with real-time charts, alert rules, messaging channels, drag-and-drop dashboards, PWA support, and a production-ready Docker + Nginx deployment.",
-      url: "https://app.intelio.ir",
-      type: "main",
-      technologies: [
-        "React 19",
-        "Vite",
-        "TanStack Query",
-        "Redux Toolkit",
-        "Tailwind CSS",
-        "React Router",
-        "Zod",
-        "Chart.js",
-        "Docker",
-        "Nginx",
-      ],
-    },
-    {
-      id: "8",
-      title: "Kartina Watch",
-      description:
-        "Freelance full-stack project built entirely by me — a modern e-commerce web application with server-side rendering, database management, and a complete admin panel.",
-      url: "https://kartina-watch.ir",
-      type: "main",
-      technologies: [
-        "Next.js",
-        "TypeScript",
-        "PostgreSQL",
-        "Prisma",
-        "TailwindCSS",
-      ],
-    },
-    {
-      id: "9",
-      title: "iLive Demo Landing",
-      description:
-        "Landing page for the iLive platform, built with Next.js and connected to a WordPress CMS backend for content management.",
-      url: "https://demo.ilive.ir",
-      type: "main",
-      technologies: ["Next.js", "WordPress CMS", "REST API"],
-    },
-    {
-      id: "10",
-      title: "Intelio Demo Landing",
-      description:
-        "Landing page for the Intelio platform, built with Next.js and connected to a WordPress CMS backend for content management.",
-      url: "https://demo.intelio.ir",
-      type: "main",
-      technologies: ["Next.js", "WordPress CMS", "REST API"],
-    },
-    {
-      id: "11",
-      title: "QCK Admin Panels",
-      description:
-        "A suite of 5 admin panels for various platforms. Currently not publicly visible — available for demonstration upon request.",
-      url: "",
-      type: "main",
-      technologies: [
-        "React",
-        "TypeScript",
-        "Ant Design",
-        "TanStack Query",
-      ],
-    },
+    ...mainProjects("en"),
     {
       id: "2",
       title: "Feature Toggle Architecture",
@@ -248,7 +97,6 @@ Currently focused on advancing my skills in full-stack development while contrib
         "React 19",
         "Tailwind CSS",
         "PostgreSQL",
-        "Prisma",
         "Web Audio API",
         "Recharts",
       ],
@@ -286,11 +134,18 @@ Currently focused on advancing my skills in full-stack development while contrib
   ],
   education: [
     {
+      id: "masters",
+      degree: "Master’s Degree",
+      institution: "Islamic Azad University, Science and Research Branch",
+      major: "Computer Systems Architecture",
+      status: "In progress",
+    },
+    {
       id: "1",
-      degree: "Bachelor's Degree",
-      institution: "Islamic Azad University of Karaj",
+      degree: "Bachelor’s Degree",
+      institution: "Islamic Azad University, Karaj Branch",
       major: "Computer Software Engineering",
-      status: "Current Student",
+      status: "Graduated March 2026 · 4 years",
     },
   ],
   contact: {
